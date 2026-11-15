@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Job Sniffer — מדריך למשתמש</title>
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1a2332;
+    background: #e8f4fd;
+  }
+
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── Layout ── */
+  .page-wrap {
+    max-width: none;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── Hero banner ── */
+  .hero {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: white;
+    padding: 48px 40px 40px;
+    border-radius: 0 0 24px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    box-shadow: 0 8px 30px rgba(37,99,235,0.3);
+  }
+  .hero img {
+    width: 88px;
+    height: 88px;
+    border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+  .hero-text h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .hero-text p {
+    font-size: 1.05rem;
+    opacity: 0.88;
+    margin-top: 8px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 3px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ── Table of contents ── */
+  .toc {
+    background: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-left: 5px solid #2563eb;
+  }
+  .toc h2 { font-size: 1rem; color: #2563eb; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 4px 0; }
+  .toc a { color: #1e3a5f; font-weight: 500; }
+  .toc a:hover { color: #2563eb; }
+
+  /* ── Section cards ── */
+  .section {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+  }
+
+  /* ── Section headings ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e8f4fd;
+  }
+  .section-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .icon-blue   { background: #dbeafe; }
+  .icon-green  { background: #d1fae5; }
+  .icon-purple { background: #ede9fe; }
+  .icon-amber  { background: #fef3c7; }
+
+  h2.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    line-height: 1.2;
+  }
+  h2.section-title small {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin: 22px 0 10px;
+  }
+  h3::before {
+    content: "▸ ";
+    color: #2563eb;
+  }
+
+  p { margin-bottom: 12px; }
+
+  /* ── Screenshot placeholder ── */
+  .screenshot {
+    background: #f0f7ff;
+    border: 2px dashed #93c5fd;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 18px 0;
+    text-align: center;
+    color: #3b82f6;
+    font-size: 0.88rem;
+  }
+  .screenshot .ss-icon { font-size: 2rem; margin-bottom: 6px; }
+  .screenshot .ss-label { font-weight: 600; }
+  .screenshot .ss-desc { color: #64748b; margin-top: 4px; font-size: 0.82rem; }
+
+  /* ── Callout boxes ── */
+  .callout {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 1.2rem; flex-shrink: 0; line-height: 1.6; }
+  .callout-body { flex: 1; }
+  .callout-body strong { display: block; margin-bottom: 3px; }
+
+  .callout-tip   { background: #f0fdf4; border-left: 4px solid #22c55e; }
+  .callout-tip   .callout-body strong { color: #15803d; }
+  .callout-info  { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .callout-info  .callout-body strong { color: #1d4ed8; }
+  .callout-warn  { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .callout-warn  .callout-body strong { color: #92400e; }
+  .callout-danger{ background: #fef2f2; border-left: 4px solid #ef4444; }
+  .callout-danger .callout-body strong { color: #b91c1c; }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  thead tr { background: #1e3a5f; color: white; }
+  thead th { padding: 10px 14px; text-align: left; font-weight: 600; }
+  thead th:first-child { border-radius: 8px 0 0 0; }
+  thead th:last-child  { border-radius: 0 8px 0 0; }
+  tbody tr:nth-child(even) { background: #f8faff; }
+  tbody tr:hover { background: #eff6ff; }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tbody td:first-child { font-weight: 600; color: #1e3a5f; white-space: nowrap; }
+
+  /* ── Steps list ── */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 14px 0; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .steps li::before {
+    content: counter(step);
+    background: #2563eb;
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* ── Code / UI label ── */
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 1px 7px;
+    font-size: 0.85em;
+    font-family: "Menlo", "Consolas", monospace;
+    color: #1e3a5f;
+  }
+
+  /* ── Badge chips ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 2px 2px;
+  }
+  .chip-blue   { background: #dbeafe; color: #1d4ed8; }
+  .chip-green  { background: #d1fae5; color: #065f46; }
+  .chip-gray   { background: #f1f5f9; color: #475569; }
+  .chip-amber  { background: #fef3c7; color: #92400e; }
+  .chip-red    { background: #fee2e2; color: #b91c1c; }
+  .chip-purple { background: #ede9fe; color: #5b21b6; }
+
+  /* ── Score formula box ── */
+  .formula-box {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .formula-box .formula-main {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #1e3a5f;
+    letter-spacing: -0.3px;
+  }
+  .formula-box .formula-sub { margin-top: 10px; font-size: 0.88rem; color: #475569; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  /* ── Two-column grid ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── Mini card ── */
+  .mini-card {
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .mini-card h4 { font-size: 0.88rem; font-weight: 700; color: #1e3a5f; margin-bottom: 6px; }
+  .mini-card p  { font-size: 0.85rem; color: #475569; margin: 0; }
+
+  /* ── Print / PDF: landscape ── */
+  @page { size: A4 landscape; margin: 10mm 5mm; }
+  @media print {
+    body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page-wrap { max-width: none; padding: 0; }
+    .hero { padding-left: 20px; padding-right: 20px; }
+    .section { padding-left: 16px; padding-right: 16px; }
+    .toc { padding-left: 16px; padding-right: 16px; }
+    .section, .toc, .callout, .formula-box, .mini-card { break-inside: avoid; }
+  }
+  .section ul { padding-left: 22px; margin: 10px 0; }
+  .section ul li { margin: 4px 0; }
+  .steps li ul { margin-top: 6px; }
+
+  /* ── Right-to-left overrides (Hebrew) ── */
+  body { font-family: "Segoe UI", Arial, "Noto Sans Hebrew", -apple-system, sans-serif; }
+  .toc { border-left: none; border-right: 5px solid #2563eb; }
+  .toc ol { padding-left: 0; padding-right: 20px; }
+  .section ul { padding-left: 0; padding-right: 22px; }
+  thead th { text-align: right; }
+  thead th:first-child { border-radius: 0 8px 0 0; }
+  thead th:last-child  { border-radius: 8px 0 0 0; }
+  h3::before { content: "◂ "; }
+  .callout-tip    { border-left: none; border-right: 4px solid #22c55e; }
+  .callout-info   { border-left: none; border-right: 4px solid #3b82f6; }
+  .callout-warn   { border-left: none; border-right: 4px solid #f59e0b; }
+  .callout-danger { border-left: none; border-right: 4px solid #ef4444; }
+  .hero-badge { text-transform: none; letter-spacing: 0; }
+  .toc h2 { text-transform: none; letter-spacing: 0; }
+  .toc ol { list-style: none; padding-right: 0; }
+  .flag { width: 18px; height: 12px; vertical-align: -1px; border-radius: 2px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.25); }
+  .callout-body ul { margin: 6px 0; padding-left: 0; padding-right: 20px; }
+  code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<div class="hero">
+  <img src="jobsniffer2.jfif" alt="הלוגו של Job Sniffer" />
+  <div class="hero-text">
+    <h1>Job Sniffer</h1>
+    <p>עוזר חיפוש עבודה מבוסס AI לשוק העבודה הישראלי</p>
+    <span class="hero-badge">מדריך למשתמש &nbsp;·&nbsp; v2.1.2</span>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<div class="toc">
+  <h2>📋 תוכן העניינים</h2>
+  <ol>
+    <li><a href="#about">מה זה Job Sniffer?</a></li>
+    <li><a href="#getting-started">צעדים ראשונים</a></li>
+    <li><a href="#profile">1. לשונית קורות חיים / פרופיל</a></li>
+    <li><a href="#linkedin">2. לשונית לינקדאין</a></li>
+    <li><a href="#job-search">3. לשונית חיפוש משרות</a></li>
+    <li><a href="#match-score">איך מחושב ציון ההתאמה</a></li>
+    <li><a href="#ai-models">מודלי ה-AI שבשימוש</a></li>
+    <li><a href="#tips">טיפים</a></li>
+  </ol>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     WHAT IS JOB SNIFFER?
+══════════════════════════════════════════════ -->
+<div class="section" id="about">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🐶</div>
+    <h2 class="section-title">מה זה Job Sniffer?<small>סקירה כללית</small></h2>
+  </div>
+<p>Job Sniffer הוא עוזר חיפוש עבודה מבוסס AI, שנבנה עבור שוק העבודה הישראלי. הוא משלב ניתוח קורות חיים, מידע מרשת הקשרים שלכם בלינקדאין וחיפוש משרות אוטומטי, כדי לעזור לכם למצוא משרות רלוונטיות, באנגלית ובעברית.</p>
+<div class="callout callout-info">
+  <span class="callout-icon">ℹ️</span>
+  <div class="callout-body">
+    <strong>שמות הכפתורים במדריך</strong>
+    השמות מופיעים כפי שהם בממשק בעברית. כדי להעביר את הממשק לעברית, ראו <a href="#language">שפת הממשק</a> למטה.
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     GETTING STARTED
+══════════════════════════════════════════════ -->
+<div class="section" id="getting-started">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🚀</div>
+    <h2 class="section-title">צעדים ראשונים<small>בחירת פרופיל וניווט</small></h2>
+  </div>
+<p>כשפותחים את Job Sniffer מתבקשים <strong>לבחור פרופיל קיים או ליצור פרופיל חדש</strong>. כל פרופיל שומר בנפרד את נתוני קורות החיים, קשרי הלינקדאין והיסטוריית החיפושים שלו, כך שכמה משתמשים יכולים לעבוד על אותה התקנה.</p>
+<ul>
+  <li>לחצו על <strong>החלפת משתמש</strong> (בפינה העליונה) בכל רגע כדי לעבור לפרופיל אחר.</li>
+  <li>לחצו על <strong>מחיקת פרופיל</strong> (בפינה העליונה) כדי למחוק לצמיתות את הפרופיל <em>הפעיל כרגע</em>. ראו <a href="#14-delete-profile">1.4 מחיקת פרופיל</a>.</li>
+  <li>לחצו על <strong>יציאה</strong> כדי לסגור את האפליקציה בצורה מסודרת. חיפוש שהפעלתם ברקע (ראו <a href="#311-run-in-background">3.1.1</a>) ממשיך לרוץ, ועדיין שומר את התוצאות בתיקייה <strong>Exported_Files</strong> כשהוא מסתיים.</li>
+  <li>לחצו על <strong>אודות</strong> (בפינה העליונה) כדי לראות את מספר הגרסה, לפתוח את המדריך הזה וליצור קשר עם המפתח. ראו <a href="#about-menu">תפריט אודות</a>.</li>
+</ul>
+<h3 id="language">שפת הממשק</h3>
+<p>בפינה העליונה של המסך יש תפריט נפתח לבחירת שפה, עם דגל ליד כל שפה:</p>
+<div class="two-col">
+  <div class="mini-card"><h4><svg class="flag" viewBox="0 0 19 10" aria-hidden="true"><rect y="0.000" width="19" height="0.779" fill="#B22234"/><rect y="0.769" width="19" height="0.779" fill="#FFFFFF"/><rect y="1.538" width="19" height="0.779" fill="#B22234"/><rect y="2.308" width="19" height="0.779" fill="#FFFFFF"/><rect y="3.077" width="19" height="0.779" fill="#B22234"/><rect y="3.846" width="19" height="0.779" fill="#FFFFFF"/><rect y="4.615" width="19" height="0.779" fill="#B22234"/><rect y="5.385" width="19" height="0.779" fill="#FFFFFF"/><rect y="6.154" width="19" height="0.779" fill="#B22234"/><rect y="6.923" width="19" height="0.779" fill="#FFFFFF"/><rect y="7.692" width="19" height="0.779" fill="#B22234"/><rect y="8.462" width="19" height="0.779" fill="#FFFFFF"/><rect y="9.231" width="19" height="0.779" fill="#B22234"/><rect width="7.6" height="5.385" fill="#3C3B6E"/></svg> English</h4><p>הממשק המלא באנגלית.</p></div>
+  <div class="mini-card"><h4><svg class="flag" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" fill="#FFFFFF"/><rect y="1.5" width="22" height="2.4" fill="#0038B8"/><rect y="12.1" width="22" height="2.4" fill="#0038B8"/><g fill="none" stroke="#0038B8" stroke-width="0.7"><polygon points="11,4.9 13.6,9.4 8.4,9.4"/><polygon points="11,11.1 13.6,6.6 8.4,6.6"/></g></svg> Hebrew</h4><p>שמות הלשוניות, שמות השדות, תיבות הקלט, הכפתורים ואפשרויות המיון מתורגמים לעברית.</p></div>
+</div>
+<p>הבחירה נשמרת, והאפליקציה תיפתח באותה שפה בפעם הבאה. מה נשאר כפי שהוא:</p>
+<ul>
+  <li><strong>נתונים:</strong> שמות משרות, שמות חברות וכישורים מוצגים בדיוק כפי שהתקבלו.</li>
+  <li><strong>טקסטי עזרה ארוכים:</strong> חלק מההסברים שמופיעים במעבר עכבר נשארים באנגלית.</li>
+  <li><strong>שמות לוחות המשרות:</strong> LinkedIn Jobs, דרושים (Drushim), AllJobs, JobMaster, Jobnet.</li>
+</ul>
+<h3 id="about-menu">תפריט אודות</h3>
+<p>לחיצה על <strong>אודות</strong> בפינה העליונה פותחת תפריט קטן. התפריט מוצג בשפה שבחרתם.</p>
+<table>
+  <thead><tr><th>פריט</th><th>מה הוא עושה</th></tr></thead>
+  <tbody>
+    <tr><td><strong>גרסה</strong></td><td>מציג את גרסת Job Sniffer שמותקנת אצלכם.</td></tr>
+    <tr><td><strong>הגדרת פרטי גישה</strong></td><td>עדיין לא זמין (מוצג באפור).</td></tr>
+    <tr><td><strong>מדריך למשתמש</strong></td><td>פותח את המדריך הזה בלשונית חדשה בדפדפן, בעברית או באנגלית לפי שפת הממשק.</td></tr>
+    <tr><td><strong>צרו קשר</strong></td><td>פותח את תוכנת הדואר שלכם עם הודעה חדשה אל <a href="mailto:semsh.dev@gmail.com">semsh.dev@gmail.com</a>.</td></tr>
+  </tbody>
+</table>
+<div class="callout callout-tip">
+  <span class="callout-icon">💡</span>
+  <div class="callout-body">
+    <strong>פתיחת המדריך בלי להפעיל את האפליקציה</strong>
+    תפריט התחל ← <strong>Job Sniffer</strong> ← <strong>Job Sniffer User Guide (Hebrew)</strong> (או <strong>Job Sniffer User Guide</strong> לגרסה האנגלית).
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     1. CV / PROFILE TAB
+══════════════════════════════════════════════ -->
+<div class="section" id="profile">
+  <div class="section-header">
+    <div class="section-icon icon-purple">👤</div>
+    <h2 class="section-title">1. לשונית קורות חיים / פרופיל<small>הפרטים האישיים והכישורים שלכם</small></h2>
+  </div>
+<h3 id="11-fill-in-your-details">1.1 מילוי הפרטים</h3>
+<table>
+  <thead><tr><th>שדה</th><th>מטרה</th></tr></thead>
+  <tbody>
+    <tr><td>תמונה</td><td>לא חובה. מוצגת באפליקציה.</td></tr>
+    <tr><td>שם פרטי / שם משפחה</td><td>מוצג בכותרת ובקבצים שמייצאים.</td></tr>
+    <tr><td>תפקיד</td><td>משמש כמילת החיפוש ברירת המחדל בלשונית חיפוש המשרות.</td></tr>
+    <tr><td>מיקום</td><td>הכתובת או העיר שלכם. משמש לחישוב המרחק למשרדים של המשרות. <strong>חובה לבחור מתוך רשימת ההשלמה האוטומטית</strong>, טקסט חופשי לא מתקבל.</td></tr>
+    <tr><td>אימייל / טלפון</td><td>נשמרים לעיונכם בלבד ולא נשלחים לשום מקום.</td></tr>
+  </tbody>
+</table>
+<p>לחצו על <strong>שמירת פרופיל</strong> כדי לשמור שינויים. השינויים נשמרים גם אוטומטית כשעוזבים את לשונית הפרופיל או סוגרים את הדפדפן.</p>
+<h3 id="12-upload-your-cv">1.2 העלאת קורות חיים</h3>
+<ol class="steps">
+  <li>לחצו על בורר הקבצים שבכרטיס <strong>העלאת קורות חיים</strong> ובחרו קובץ PDF או DOCX.</li>
+  <li>Job Sniffer שולח את הקובץ למודל AI שמחלץ ממנו:<ul><li><strong>כישורים</strong> (מפורשים, וגם כאלה שהוסקו מהתפקידים)</li><li><strong>ניסיון תעסוקתי</strong> (התקופות משמשות לחישוב שנות הניסיון בכל כישור)</li><li><strong>השכלה</strong></li><li><strong>שפות</strong></li></ul></li>
+  <li>נפתח חלון <strong>בדיקת הנתונים שחולצו מקורות החיים</strong> שמציג את כל מה שנמצא. הסירו פריטים שגויים בעזרת כפתור ה-<strong>×</strong> שעל כל פריט.</li>
+  <li>לחצו על <strong>אישור ושמירה</strong> כדי לשמור את הנתונים. הקובץ עצמו נשמר (ולא נמחק), כך שאפשר להוריד אותו שוב בהמשך. ראו למטה.</li>
+</ol>
+<div class="callout callout-tip">
+  <span class="callout-icon">💡</span>
+  <div class="callout-body">
+    <strong>טיפ</strong>
+    העלאה של קורות חיים חדשים מחליפה גם את הנתונים שחולצו <strong>וגם</strong> את הקובץ השמור הקודם. שדות הפרופיל (שם, מיקום וכו') <strong>לא</strong> נדרסים בהעלאה.
+  </div>
+</div>
+<h3 id="121-download-your-stored-cv">1.2.1 הורדת קורות החיים השמורים</h3>
+<p>אחרי שהעליתם קורות חיים, מופיעה ליד תיבת ההעלאה השורה <strong>קורות חיים נוכחיים: <code>&lt;שם הקובץ&gt;</code></strong>, ולצידה:</p>
+<ul>
+  <li><strong>הורדה</strong> — שומרת עותק של הקובץ המדויק שהעליתם. אתם בוחרים את שם הקובץ ואת התיקייה.</li>
+  <li><strong>הורדת PDF</strong> — שומרת גרסת PDF (הקובץ המקורי אם הוא כבר היה PDF, או עותק מומר אם העליתם DOCX). מוצג רק כשגרסת PDF זמינה.</li>
+  <li><strong>הסרת קורות חיים</strong> — מוחקת לצמיתות את הקובץ השמור ואת כל מה שחולץ ממנו (כישורים, ניסיון, השכלה). אי אפשר לבטל את הפעולה.</li>
+</ul>
+<p>כשגרסת PDF זמינה, היא מוצגת גם ישירות מתחת לכפתורים, כך שאפשר לעבור עליה בלי להוריד כלום.</p>
+<h3 id="13-extracted-data">1.3 הנתונים שחולצו</h3>
+<p>אחרי אישור קורות החיים, הכרטיס <strong>כישורים, השכלה ושפות שמורים</strong> מציג:</p>
+<ul>
+  <li><strong>כישורים</strong> — כל כישור עם שנות הניסיון שחושבו לו, והמקור שלו (מפורש או מוסק).</li>
+  <li><strong>ניסיון</strong> — תפקידים, חברות וטווחי תאריכים.</li>
+  <li><strong>השכלה</strong> — מוסדות, תארים ותאריכי סיום.</li>
+  <li><strong>שפות</strong> — שפות ורמת שליטה.</li>
+</ul>
+<h3 id="14-delete-profile">1.4 מחיקת פרופיל</h3>
+<p>הכפתור <strong>מחיקת פרופיל</strong> מוחק לצמיתות פרופיל ואת כל מה שנשמר בו: כישורים, השכלה, קובץ קורות החיים, קשרי לינקדאין, חברות ותוצאות חיפוש. אי אפשר לבטל את הפעולה. הכפתור נמצא בשלושה מקומות:</p>
+<ul>
+  <li>בתחתית הלשונית הזו — מוחק את הפרופיל הפעיל.</li>
+  <li>בפינה העליונה של האפליקציה, ליד <strong>החלפת משתמש</strong> — גם הוא מוחק את הפרופיל הפעיל.</li>
+  <li>בתוך חלון בחירת הפרופילים של <strong>החלפת משתמש</strong>, ליד כל פרופיל ברשימה — מוחק <em>את הפרופיל הספציפי הזה</em>, גם אם הוא לא הפרופיל שפתוח כרגע.</li>
+</ul>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2. LINKEDIN TAB
+══════════════════════════════════════════════ -->
+<div class="section" id="linkedin">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🔗</div>
+    <h2 class="section-title">2. לשונית לינקדאין<small>מגייסים ומידע על חברות</small></h2>
+  </div>
+<h3 id="21-export-your-connections-from-linkedin">2.1 ייצוא הקשרים מלינקדאין</h3>
+<ol class="steps">
+  <li>בלינקדאין, לחצו על תמונת הפרופיל שלכם ← <strong>Settings &amp; Privacy</strong>.</li>
+  <li>עברו אל <strong>Data privacy</strong> ← <strong>Get a copy of your data</strong>.</li>
+  <li>סמנו <strong>Connections</strong> בלבד ולחצו על <strong>Request archive</strong>.</li>
+  <li>לינקדאין ישלח לכם אימייל כשהקובץ מוכן (בדרך כלל תוך כמה דקות).</li>
+  <li>חלצו את הקובץ שהורדתם ומצאו בו את <strong>Connections.csv</strong>.</li>
+</ol>
+<p>לחצו על כפתור ה-<strong>?</strong> שליד הכותרת <strong>ייבוא קשרים מלינקדאין</strong> בכל רגע כדי לראות שוב את השלבים האלה.</p>
+<h3 id="22-import">2.2 ייבוא</h3>
+<p>לחצו על בורר הקבצים ובחרו את <strong>Connections.csv</strong>. Job Sniffer:</p>
+<ul>
+  <li>מייבא את כל הקשרים.</li>
+  <li>מזהה אוטומטית מגייסים (Recruiter, Talent Acquisition, HR Manager, ציידי ראשים וכו').</li>
+  <li>יוצר רשימת חברות מתוך הקשרים שלכם.</li>
+</ul>
+<h3 id="23-recruiters-tab">2.3 לשונית מגייסים</h3>
+<p>מציגה את כל הקשרים שזוהו כמגייסים.</p>
+<table>
+  <thead><tr><th>פעולה</th><th>תיאור</th></tr></thead>
+  <tbody>
+    <tr><td>תיבת סינון</td><td>חיפוש לפי שם, תפקיד או חברה.</td></tr>
+    <tr><td>ייצוא לאקסל</td><td>שמירת הרשימה המסוננת כגיליון אלקטרוני. אתם בוחרים את שם הקובץ ואת התיקייה.</td></tr>
+    <tr><td>ייבוא</td><td>הוספה חזרה של מגייסים מגיליון שייצאתם בעבר (מי שכבר ברשימה מדולג).</td></tr>
+    <tr><td>ניקוי</td><td>מחיקת כל הקשרים שיובאו.</td></tr>
+    <tr><td>× (בשורה)</td><td>הסרה של מגייס אחד מהרשימה.</td></tr>
+  </tbody>
+</table>
+<h3 id="24-companies-tab">2.4 לשונית חברות</h3>
+<p>מציגה את כל החברות שהקשרים שלכם עובדים בהן.</p>
+<table>
+  <thead><tr><th>פקד</th><th>תיאור</th></tr></thead>
+  <tbody>
+    <tr><td>תיבת סינון</td><td>צמצום הרשימה לחברות ששמן תואם את מה שהקלדתם.</td></tr>
+    <tr><td>תפריט מיון</td><td>סידור הרשימה לפי שם, סטטוס או מרחק. לחצו על כפתור החץ שלידו כדי לעבור בין סדר עולה ליורד.</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>פעולה</th><th>תיאור</th></tr></thead>
+  <tbody>
+    <tr><td>העשרה / העשרה מחדש</td><td>משיכה (או רענון) מיידית של אתר החברה, עמוד הלינקדאין, מיקום המשרד, הקואורדינטות והמרחק מהפרופיל. הכפתור נקרא <strong>העשרה</strong> לחברה שממתינה, ו-<strong>העשרה מחדש</strong> לחברה שכבר הועשרה.</td></tr>
+    <tr><td>חדשות</td><td>משיכת כתבות חדשות על החברה, עם סיכום AI.</td></tr>
+    <tr><td>משרות</td><td>חיפוש משרות פתוחות בחברה בדרושים, AllJobs, JobMaster, Jobnet ובאתר הקריירה של החברה עצמה.</td></tr>
+    <tr><td>קשרים</td><td>מספר שמופיע ליד שם החברה. לחצו עליו כדי לפתוח את רשימת הקשרים שלכם שעובדים שם.</td></tr>
+    <tr><td>סנכרון מהקשרים</td><td>יצירת שורות לחברות שמופיעות בקשרים שיובאו אבל עדיין חסרות ברשימה.</td></tr>
+    <tr><td>איתור כפילויות</td><td>בקשה מה-AI למצוא שמות חברות שכנראה מתייחסים לאותה חברה, עם ציון ודאות, כדי שתוכלו לבדוק ול<strong>מזג</strong> אותן.</td></tr>
+    <tr><td>ייצוא לאקסל</td><td>שמירת רשימת החברות כגיליון אלקטרוני. אתם בוחרים את שם הקובץ ואת התיקייה.</td></tr>
+    <tr><td>ייבוא</td><td>הוספה חזרה של חברות מגיליון שייצאתם בעבר (חברות שכבר ברשימה מדולגות).</td></tr>
+    <tr><td>תפריט סטטוס</td><td>מעקב אחר העניין שלכם בחברה (חדש / הוגשה מועמדות / התקבל / נדחה / לא רלוונטי).</td></tr>
+    <tr><td>×</td><td>הסרת החברה מהרשימה.</td></tr>
+  </tbody>
+</table>
+<div class="callout callout-info">
+  <span class="callout-icon">ℹ️</span>
+  <div class="callout-body">
+    <strong>חברות ממתינות מועשרות אוטומטית</strong>
+    אין כפתור "העשרת הכול". תהליך ברקע עובר כל הזמן על כל החברות שעדיין לא הועשרו, בקצב איטי בכוונה כדי לא להעמיס על המקורות החיצוניים שהוא פונה אליהם. שורות חדשות (למשל אחרי <strong>סנכרון מהקשרים</strong>) נכנסות לתור אוטומטית תוך כמה דקות, והטבלה מתרעננת מעצמה כשכל אחת מסתיימת. השתמשו בכפתור <strong>העשרה</strong> שבשורה רק אם אתם רוצים שחברה מסוימת תטופל מיד.
+  </div>
+</div>
+<div class="callout callout-warn">
+  <span class="callout-icon">⚠️</span>
+  <div class="callout-body">
+    <strong>בעיות בהעשרה מוסברות</strong>
+    אם ההעשרה נכשלת, במלואה או בחלקה (למשל נמצא הכול חוץ ממיקום המשרד), מופיע ליד הכפתור סמל אזהרה או מידע. מעבר עכבר עליו מסביר בשפה פשוטה מה השתבש ומה אפשר לנסות.
+  </div>
+</div>
+<div class="callout callout-info">
+  <span class="callout-icon">ℹ️</span>
+  <div class="callout-body">
+    <strong>נתוני החברות נשמרים לצמיתות</strong>
+    העשרה מחדש מושכת נתונים עדכניים רק כשמבקשים זאת במפורש.
+  </div>
+</div>
+<p>האתר והלינקדאין מוצגים ככפתורי פעולה. העבירו את העכבר מעל כפתור כדי לראות הסבר, ולחצו כדי לפתוח את היעד בלשונית חדשה. ההעשרה משתמשת ב-LinkedIn/Apify כשהם מוגדרים, בחיפוש אינטרנט ב-DuckDuckGo (וב-Bing כגיבוי כש-DuckDuckGo לא מחזיר תוצאות), ב-Wikidata לערכים חסרים וב-OpenStreetMap Nominatim לאיתור מיקום. כשמוגדר מפתח Google Maps, המערכת מעדיפה את הסניף של החברה שהכי קרוב למיקום שבפרופיל שלכם, ולא רק את כתובת המטה.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     3. JOB SEARCH TAB
+══════════════════════════════════════════════ -->
+<div class="section" id="job-search">
+  <div class="section-header">
+    <div class="section-icon icon-green">🔍</div>
+    <h2 class="section-title">3. לשונית חיפוש משרות<small>איתור משרות מתאימות ומעקב אחריהן</small></h2>
+  </div>
+<h3 id="31-search-filters">3.1 מסנני חיפוש</h3>
+<table>
+  <thead><tr><th>מסנן</th><th>תיאור</th></tr></thead>
+  <tbody>
+    <tr><td><strong>מילות מפתח</strong></td><td>תפקיד או כישורים. הפרידו בפסיקים בין כמה מונחים (למשל <code>QA, Manual Testing</code>) כדי לחפש כל אחד בנפרד ולאחד את התוצאות. החיפושים של כל מילות המפתח רצים במקביל ולא אחד אחרי השני. השאירו ריק כדי להשתמש בתפקיד שבפרופיל.</td></tr>
+    <tr><td><strong>פורסם</strong></td><td>כמה זמן עבר מאז שהמשרה פורסמה: 24 השעות האחרונות / השבוע האחרון / החודש האחרון. חל על כל הלוחות שמחפשים בהם.</td></tr>
+    <tr><td><strong>חיפוש ב</strong></td><td>באילו לוחות לחפש: LinkedIn Jobs, דרושים, AllJobs, JobMaster, Jobnet. זו בחירה מרובה עם אפשרות <strong>בחירת הכול</strong>, ולא בחירה יחידה. התוצאות מכל הלוחות שבחרתם מאוחדות באותה טבלה.</td></tr>
+    <tr><td><strong>מיקום</strong></td><td>איפה לחפש. השאירו ריק כדי להשתמש במיקום שבפרופיל.</td></tr>
+    <tr><td><strong>סוג</strong></td><td>מרחוק / היברידי / במשרד.</td></tr>
+  </tbody>
+</table>
+<p>לחצו על <strong>חיפוש</strong> כדי להריץ את החיפוש. חלון קופץ שואל אם להריץ אותו עכשיו (<strong>המשך</strong>) או <strong>הרצה ברקע</strong> (ראו 3.1.1). תוצאות חדשות מתווספות למה שכבר נמצא בטבלת התוצאות. חיפוש אף פעם לא מוחק שורות קיימות, ומשרה שנמצאת שוב (לפי הקישור המקורי שלה) מעדכנת את השורה הקיימת במקום ליצור כפילות.</p>
+<p>לחצו על <strong>טעינת תוצאות חיפוש קודמות</strong> כדי לטעון מחדש תוצאות שכבר שמורות במסד הנתונים, בלי להריץ חיפוש חדש. זה שימושי אחרי מעבר בין לשוניות, או אם הטבלה נראית לא מסונכרנת עם מה שאתם יודעים שנשמר.</p>
+<p>בזמן שחיפוש רץ על המסך מוצג החלון <strong>מחפש משרות…</strong> עד שהתוצאות חוזרות. הוא מוצג רק בזמן חיפוש פעיל <em>על המסך</em>: לא כשאתם רק ממתינים ללחוץ על טעינת תוצאות נוספות (ראו 3.4), ולא כשחיפוש רץ ברקע (ראו 3.1.1).</p>
+<div class="callout callout-info">
+  <span class="callout-icon">ℹ️</span>
+  <div class="callout-body">
+    <strong>הרחבת מילות מפתח עם AI</strong>
+    Job Sniffer יוצר אוטומטית גרסאות בעברית ומילים נרדפות למילת המפתח שלכם (למשל "QA" ← "Quality Assurance", "בדיקות תוכנה"), מחפש את כולן בלינקדאין ומסיר כפילויות לפי קישור. כך מתקבלות הרבה יותר תוצאות מאשר בחיפוש מילולי.
+  </div>
+</div>
+<h3 id="311-run-in-background">3.1.1 הרצה ברקע</h3>
+<p>כשלוחצים על <strong>חיפוש</strong>, חלון קופץ מציע <strong>המשך</strong> (הרצה על המסך, כמתואר למעלה) או <strong>הרצה ברקע</strong> (הרצה בשרת כתהליך עצמאי, בלי לחכות מול המסך).</p>
+<ul>
+  <li>לחיצה על <strong>הרצה ברקע</strong> מחליפה את החלון בהודעת אישור ("החיפוש פועל ברקע — כשהוא מסתיים, התוצאות נשמרות כקובץ אקסל בתיקייה Exported_Files"). לחצו <strong>OK</strong> כדי לסגור אותה. אפשר לסגור את האפליקציה לגמרי: החיפוש ממשיך לרוץ ואינו תלוי בכך שהדפדפן או חלון האפליקציה פתוחים.</li>
+  <li>מונה ליד כפתור החיפוש מראה כמה חיפושי רקע רצים כרגע.</li>
+  <li><strong>אפשר להפעיל יותר מחיפוש אחד בבת אחת.</strong> לחיצה על חיפוש בזמן שחיפוש רקע אחר רץ לא מחכה לו: כל חיפוש רץ כתהליך עצמאי, כך שאפשר להפעיל מיד עוד אחד, גם עם מילות מפתח או לוחות אחרים.</li>
+  <li>מכיוון שאין מי שילחץ על "טעינת תוצאות נוספות", חיפוש ברקע מושך בעצמו כמה סבבים של תוצאות לכל מילת מפתח (ועוצר כשהתוצאות נגמרות או כשמגיעים לגבול בטיחות). לכן הוא בדרך כלל יסודי יותר מחיפוש יחיד על המסך.</li>
+  <li>בסיום, התוצאות נשמרות כקובץ אקסל עם חותמת זמן (למשל <code>job-search-results 2026-07-26 15-19-36.xlsx</code>) בתיקייה <strong>Exported_Files</strong>. כל הרצה מקבלת קובץ משלה ולא דורסת את הקודם.</li>
+  <li>כל הרצה ברקע נרשמת גם בקובץ <code>batch_search_log.csv</code> בתיקייה <strong>Exported_Files</strong>, עם התאריך והשעה, מילות המפתח והאם היא הצליחה.</li>
+  <li>המשרות שנמצאו מתווספות גם לטבלת התוצאות הרגילה, כמו בחיפוש על המסך. הטבלה מתרעננת אוטומטית כשחיפוש הרקע מסתיים.</li>
+</ul>
+<h3 id="312-suggest-keywords">3.1.2 הצעת מילות מפתח</h3>
+<p>לחצו על <strong>הצעת מילות מפתח</strong> (ליד תיבת מילות המפתח) כדי לקבל מונחי חיפוש מחולקים לקטגוריות, שה-AI יוצר לפי הפרופיל השמור שלכם. זה שימושי כשלא בטוחים מה לחפש, או כשרוצים להרחיב מעבר לתפקידים הרגילים.</p>
+<ol class="steps">
+  <li>נפתח חלון עם התפריט <strong>מספר מרבי של מילות מפתח לחיפוש</strong> (3–10, ברירת מחדל 3), ושורת כפתורים: <strong>יצירה</strong>, <strong>ייבוא</strong>, <strong>ייצוא</strong> ו-<strong>ניקוי</strong>. הכפתורים תמיד מוצגים, בין אם כבר יש רשימה שמורה ובין אם לא.</li>
+  <li>לחצו על <strong>יצירה</strong> (אחרי שכבר קיימת רשימה הכפתור נקרא <strong>יצירה מחדש</strong>). ה-AI קורא את התפקיד, הכישורים (עם שנות הניסיון) וההשכלה שלכם, ומחזיר קטגוריות כמו <em>תפקידים עיקריים</em>, <em>תפקידים משניים</em>, כמה קטגוריות שמותאמות לתחום שלכם, וסיכום של <em>מילות המפתח המובילות</em>. קטגוריה עם יותר מילות מפתח ממה שהוגדר ב<strong>מספר מרבי של מילות מפתח לחיפוש</strong> מתפצלת אוטומטית לכמה שורות (מסומנות למשל "(1/2)", "(2/2)"), כך שכל שורה מתאימה בדיוק לתיבת מילות המפתח. הגדילו את המספר לפני היצירה אם אתם מעדיפים פחות שורות וגדולות יותר (עד 10 מילות מפתח בשורה).</li>
+  <li>מספר הקטגוריות מוצג בראש הרשימה.</li>
+  <li>לחצו על <strong>שימוש</strong> ליד שורה כדי להעתיק את מילות המפתח שלה ישר לתיבת מילות המפתח של החיפוש. אחרי זה הכפתור נקרא <strong>שימוש חוזר</strong>, כך שרואים אילו שורות כבר ניסיתם. לחצו על <strong>עריכה</strong> בשורה כדי להסיר מילות מפתח שאתם לא רוצים (ליד כל אחת מופיע <strong>×</strong>), ועל <strong>סיום</strong> כדי לסגור. ההסרות נשמרות מיד.</li>
+  <li><strong>ייצוא</strong> שומר את הרשימה כקובץ טקסט <code>.txt</code> (שורות מפוצלות מתאחדות בחזרה לשורה אחת לכל קטגוריה), כדי לשמור או לשתף אותה מחוץ לאפליקציה. <strong>ייבוא</strong> טוען קובץ <code>.txt</code> שייצאתם בעבר (או שכתבתם ידנית באותו פורמט), מפצל אותו לפי ההגדרה הנוכחית של <strong>מספר מרבי של מילות מפתח לחיפוש</strong>, ומחליף את הרשימה הנוכחית.</li>
+  <li><strong>ניקוי</strong> מוחק את הרשימה השמורה, ואחרי זה <strong>יצירה</strong> מתחיל רשימה חדשה מאפס.</li>
+  <li>הרשימה נשמרת לכל פרופיל ונטענת אוטומטית בפעם הבאה שפותחים את החלון, גם אחרי סגירה ופתיחה של האפליקציה.</li>
+</ol>
+<h3 id="32-results-table">3.2 טבלת התוצאות</h3>
+<table>
+  <thead><tr><th>עמודה</th><th>תיאור</th></tr></thead>
+  <tbody>
+    <tr><td>משרה</td><td>שם המשרה.</td></tr>
+    <tr><td>חברה</td><td>שם החברה, עם קישורים לאתר ולעמוד הלינקדאין אם היא הועשרה.</td></tr>
+    <tr><td>תאריך פרסום</td><td>תאריך הפרסום של המודעה עצמה, כשהוא זמין (LinkedIn, JobMaster ו-Jobnet מספקים אותו). בלוחות אחרים מוצג <strong>לא ידוע</strong>.</td></tr>
+    <tr><td>% התאמה</td><td>ציון: התאמת כישורים (90%) + התאמת ניסיון (10%). לחצו עליו כדי לראות את הפירוט.</td></tr>
+    <tr><td>דרישות</td><td>לחצו על <strong>צפייה</strong> כדי לראות את הדרישות המלאות: שנות ניסיון, כישורים נדרשים, יתרונות ושכר.</td></tr>
+    <tr><td>ניסיון</td><td>שנות הניסיון שהמשרה דורשת.</td></tr>
+    <tr><td>מרחק</td><td>המרחק מהמיקום שבפרופיל שלכם למשרד של המשרה. במשרות מרחוק מוצג "מרחוק".</td></tr>
+    <tr><td>סוג</td><td>מרחוק / היברידי / במשרד.</td></tr>
+    <tr><td>מקור</td><td>מאיזה לוח משרות הגיעה המודעה.</td></tr>
+    <tr><td>הגשה</td><td>כפתור שפותח את מודעת המשרה המקורית בלשונית חדשה.</td></tr>
+    <tr><td>סטטוס</td><td>סטטוס המעקב שלכם: חדש / מעניין / הוגשה מועמדות / בתהליך ראיונות / נדחה / לא רלוונטי. נשמר גם בין חיפושים, ונמחק רק אם מוחקים את המשרה או מנקים את כל התוצאות.</td></tr>
+    <tr><td>קשרים</td><td>פותח חלון עם רשימת קשרי הלינקדאין שלכם בחברה הזו (ההתאמה עובדת גם כששם החברה כתוב קצת אחרת בקובץ הקשרים ובמודעה). לחיצה על שם פותחת את פרופיל הלינקדאין שלו.</td></tr>
+    <tr><td>הצעות לקורות חיים</td><td>פותח חלון שבו ה-AI מציע שינויים בקורות החיים שמותאמים למשרה הזו. ראו <a href="#cv-suggestions">הצעות לקורות חיים</a> למטה.</td></tr>
+    <tr><td>מחיקה</td><td>מוחק לצמיתות רק את המשרה הזו מהתוצאות. בניגוד לחיפוש חדש, זה מסיר רק את השורה שלחצתם עליה.</td></tr>
+  </tbody>
+</table>
+<h3 id="33-sorting-and-filtering-results">3.3 מיון וסינון התוצאות</h3>
+<p>השתמשו בתפריט <strong>מיון</strong> כדי לסדר לפי: חדשות ביותר, שם, % התאמה, סטטוס, מרחק, ניסיון או מקור. מיון לפי סטטוס הולך לפי סדר ההתקדמות הטבעי (חדש ← מעניין ← הוגשה מועמדות ← בתהליך ראיונות ← נדחה ← לא רלוונטי) ולא לפי האלף-בית. מיון לפי מקור הולך לפי שם הלוח. לחצו על כפתור החץ כדי לעבור בין סדר עולה ליורד.</p>
+<h4>3.3.1 לא להציג תוצאות עם 0% התאמה</h4>
+<p>תיבת סימון ליד תפריט המיון מסתירה כל שורה שקיבלה 0% התאמה. זו רק הסתרה ולא מחיקה: ביטול הסימון מחזיר את השורות מיד, בלי צורך בחיפוש חדש.</p>
+<h4>3.3.2 סינון תוצאות</h4>
+<p>לחצו על <strong>סינון תוצאות</strong> כדי לצמצם את הטבלה לפי כמה קריטריונים בבת אחת, בלי להריץ חיפוש חדש. בחלון יש תפריט קטגוריות בצד אחד, והפקדים של הקטגוריה שנבחרה בצד השני:</p>
+<table>
+  <thead><tr><th>קטגוריה</th><th>מה היא עושה</th></tr></thead>
+  <tbody>
+    <tr><td>מילות מפתח</td><td>רשימת סימון של כל מילות המפתח שהניבו לפחות תוצאה אחת מהתוצאות הנוכחיות.</td></tr>
+    <tr><td>תאריך</td><td>אותם ערכים כמו בפקד פורסם (24 השעות האחרונות / השבוע האחרון / החודש האחרון).</td></tr>
+    <tr><td>מרחק</td><td>סרגל טווח, 0–150 ק"מ.</td></tr>
+    <tr><td>התאמה</td><td>סרגל טווח, 0–100%.</td></tr>
+    <tr><td>ניסיון</td><td>סרגל טווח, מ-0 ועד 10+ שנים (הקצה העליון פתוח).</td></tr>
+    <tr><td>סוג</td><td>מרחוק / היברידי / במשרד.</td></tr>
+    <tr><td>סטטוס</td><td>אותם ערכים כמו בתפריט הסטטוס שבכל שורה.</td></tr>
+    <tr><td>מקור</td><td>אילו לוחות: LinkedIn, דרושים, AllJobs, JobMaster, Jobnet.</td></tr>
+  </tbody>
+</table>
+<p>קטגוריה עם מסנן פעיל מוצגת בתפריט ב<strong>הדגשה</strong>. לכל קטגוריה יש כפתור <strong>ניקוי</strong> משלה, ו-<strong>ניקוי הכול</strong> בתחתית התפריט מאפס את כל הקטגוריות בבת אחת. הכפתור "סינון תוצאות" עצמו מראה כמה קטגוריות פעילות כרגע, למשל <strong>סינון תוצאות (2)</strong>. כמו האפשרות להסתיר 0% התאמה, גם זה משנה רק את מה שמוצג: שום דבר לא נמחק, וניקוי מסנן מחזיר מיד את השורות שהוסתרו.</p>
+<h3 id="34-load-more-linkedin-results">3.4 טעינת תוצאות נוספות מלינקדאין</h3>
+<p>אחרי חיפוש ראשון מופיע בתחתית הכפתור <strong>טעינת תוצאות נוספות מלינקדאין</strong>.</p>
+<ul>
+  <li>כל לחיצה מושכת את הסבב הבא של תוצאות לכל מילת מפתח (ולכל מילה נרדפת שנוספה): עד 50 תוצאות גולמיות לכל גרסה של מילת המפתח, אחרי הסרת כפילויות מול מה שכבר מוצג. לכן מספר השורות <em>החדשות</em> שמתווספות משתנה לפי כמה מודעות אמיתיות קיימות.</li>
+  <li>אם לוחצים פחות מ-10 שניות אחרי המשיכה הקודמת, המערכת ממתינה אוטומטית לזמן שנותר.</li>
+  <li>ברקע, Job Sniffer מושך מראש את העמוד הבא כל 30 שניות, כך שהתוצאות בדרך כלל מוכנות מיד כשלוחצים.</li>
+  <li>כשכל העמודים נגמרים, הכפתור מושבת ומופיע עליו <strong>סוף התוצאות</strong>.</li>
+</ul>
+<h3 id="35-export-to-excel">3.5 ייצוא לאקסל</h3>
+<p>לחצו על <strong>ייצוא</strong> (בראש כרטיס התוצאות) כדי לשמור קובץ <code>.xlsx</code> עם כל התוצאות שמצאתם אי פעם בפרופיל הזה, ולא רק את החיפוש האחרון. הקובץ כולל תאריך פרסום, ציוני התאמה, סטטוס, דרישות וקישורים. בראש הגיליון יש בלוק כותרת, <strong>Date</strong>, <strong>Keywords</strong>, <strong>Posted on</strong>, <strong>Source</strong> ו-<strong>Num. of Results</strong>, עם מילות המפתח, טווח הפרסום והלוח של החיפוש האחרון לעיונכם, אבל השורות שמתחתיו הן הרשימה המלאה. חלון שמירה מאפשר לבחור את שם הקובץ ואת התיקייה (ב-Firefox, ב-Safari, או כשהחלון לא נתמך, הקובץ יורד לתיקיית ההורדות עם שם מוצע שאפשר לשנות).</p>
+<h3 id="36-import">3.6 ייבוא</h3>
+<p>לחצו על <strong>ייבוא</strong> ובחרו קובץ <code>.xlsx</code> שייצאתם בעבר כדי להחזיר את המשרות שבו לתוצאות. משרות שכבר ברשימה (לפי הקישור המקורי שלהן) מדולגות אוטומטית.</p>
+<h3 id="37-clear">3.7 ניקוי</h3>
+<p>לחצו על <strong>ניקוי</strong> כדי לנקות את טבלת התוצאות. בחלון שנפתח אפשר לסמן <strong>מחיקה לצמיתות של כל התוצאות</strong> כדי למחוק אותן גם ממסד הנתונים.</p>
+<div class="callout callout-danger">
+  <span class="callout-icon">🗑️</span>
+  <div class="callout-body">
+    <strong>אי אפשר לבטל מחיקה לצמיתות</strong>
+    בניגוד להסתרת 0% התאמה או לסינון תוצאות (3.3.1–3.3.2), שרק מסתירים שורות, מחיקה לצמיתות באמת מוחקת אותן. ייצאו קודם (3.5) אם אתם רוצים לשמור עותק.
+  </div>
+</div>
+<h3 id="cv-suggestions">3.8 הצעות לקורות חיים</h3>
+<p>לחצו על כפתור <strong>הצעות לקורות חיים</strong> בשורה של משרה כדי לקבל רעיונות מה-AI להתאמת קורות החיים שלכם למשרה הזו.</p>
+<ol class="steps">
+  <li>נפתח חלון. לחצו על <strong>הצגת הצעות</strong>. ה-AI קורא את המודעה המלאה ואת הכישורים, השפות והתפקיד השמורים שלכם, ומציע עד 8 שינויים: הוספת כישור שסביר מאוד שיש לכם, ניסוח מחדש שמתאים למונחים של המודעה, או הסרה של משהו שלא רלוונטי למשרה הזו. הוא אף פעם לא ממציא כישורים או ניסיון שלא ציינתם, ולא נוגע בפרטי ההשכלה (אלה עובדות היסטוריות, ולא משהו שעריכה כנה של קורות חיים משנה).</li>
+  <li>לכל הצעה יש תיבת סימון, וכולן מסומנות כברירת מחדל. בטלו את הסימון של מה שלא מתאים לכם.</li>
+  <li>משהו לא מדויק? כתבו הודעה בתיבת השיחה שמתחת להצעות (למשל <em>"אל תסיר את GMP, התמקד יותר במנהיגות"</em>) ולחצו על <strong>שליחה</strong>. ה-AI יעדכן את רשימת ההצעות לפי המשוב. אפשר להמשיך הלוך ושוב כמה שרוצים, והוא זוכר את השיחה.</li>
+  <li>לחצו על <strong>החלה ל-DOC</strong> (<code>.docx</code>) או <strong>החלה ל-PDF</strong>. שניהם יוצרים מסמך קורות חיים חדש שכולל רק את ההצעות המסומנות, ואתם בוחרים את שם הקובץ ואת התיקייה. <strong>החלה ל-PDF</strong> דורשת ש-Microsoft Word יהיה מותקן. <strong>הפרופיל השמור שלכם לא משתנה</strong>: הפעולה רק יוצרת קובץ חדש.</li>
+</ol>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MATCH SCORE EXPLAINED
+══════════════════════════════════════════════ -->
+<div class="section" id="match-score">
+  <div class="section-header">
+    <div class="section-icon icon-amber">🏆</div>
+    <h2 class="section-title">איך מחושב ציון ההתאמה<small>איך Job Sniffer מדרג תוצאות</small></h2>
+  </div>
+<p>אחוז ההתאמה שמוצג בכל משרה מחושב כך:</p>
+<div class="formula-box">
+  <div class="formula-main">% התאמה = (התאמת כישורים × 90%) + (התאמת ניסיון × 10%)</div>
+  <div class="formula-sub">לחצו על אחוז ההתאמה של משרה בטבלת התוצאות כדי לראות את הפירוט המלא שלה.</div>
+</div>
+<p><strong>התאמת כישורים</strong> — כמה מרשימת הכישורים הנדרשים של <em>המשרה הזו</em> מכוסה על ידי הכישורים שבפרופיל שלכם (מספיק שאחד מהם תואם, לא צריך את כולם). זה מודד "כמה ממה שהמשרה מבקשת יש לכם", ולא "כמה מקורות החיים שלכם מופיע במודעה הזו". לכן אין קנס על רשימת כישורים רחבה מכמה תחומים. אם המודעה דלה מכדי לחלץ ממנה רשימת דרישות מפורשת, המערכת משווה את הכישורים שלכם לטקסט הגולמי של שם המשרה והתיאור.</p>
+<p>אם אין <strong>אף</strong> כישור תואם, ההתאמה היא <strong>0%</strong> בלי קשר לניסיון. משרה שאין לכם אף כישור שמתאים לה לא צריכה לקבל ציון מעל אפס רק בגלל התאמה בשנות הניסיון.</p>
+<p><strong>התאמת ניסיון</strong> — סך שנות הניסיון שלכם לעומת השנים שהמודעה עצמה דורשת (למשל "3+ שנים"):</p>
+<table>
+  <thead><tr><th>אתם לעומת השנים הנדרשות</th><th>התאמת ניסיון</th></tr></thead>
+  <tbody>
+    <tr><td>עומדים בדרישה (עד דרגת ניסיון אחת מעליה)</td><td>100%</td></tr>
+    <tr><td>הרבה מעל הדרישה (2 דרגות ומעלה)</td><td>80%</td></tr>
+    <tr><td>חסרה דרגה אחת</td><td>60%</td></tr>
+    <tr><td>חסר יותר מזה</td><td>30%</td></tr>
+  </tbody>
+</table>
+<p>הדרגות הן 0–2 / 2–5 / 5–10 / 10+ שנים. כשהמודעה לא מציינת שנות ניסיון נדרשות, המערכת נעזרת בבכירות שמשתמעת משם המשרה (למשל Junior, Senior, Lead), ומשתמשת ב-80% ניטרלי כשאין שום רמז.</p>
+<p>המרחק מוצג בטבלה ואפשר לסנן לפיו, אבל הוא <strong>לא</strong> משפיע על ציון ההתאמה.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     AI MODELS USED
+══════════════════════════════════════════════ -->
+<div class="section" id="ai-models">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🤖</div>
+    <h2 class="section-title">מודלי ה-AI שבשימוש<small>איזה AI מטפל במה</small></h2>
+  </div>
+<p>Job Sniffer משתמש בשני שירותי AI. <strong>Claude</strong> (של Anthropic) זמין תמיד. <strong>Ollama Cloud</strong> הוא אופציונלי: כשמוגדר מפתח API של Ollama, כל משימת AI נשלחת אליו קודם כדי לחסוך בעלויות. אם Ollama נכשל או מחזיר תשובה לא שמישה, המשימה עוברת אוטומטית ל-Claude, כך שתוצאות לא הולכות לאיבוד.</p>
+<table>
+  <thead><tr><th>משימה</th><th>רצה קודם על</th><th>גיבוי</th></tr></thead>
+  <tbody>
+    <tr><td>קריאת קורות החיים, איתור משרות באתרי קריירה של חברות, הצעות לקורות חיים, הצעת מילות מפתח</td><td>Ollama — Gemma 4 31B</td><td>Claude Sonnet</td></tr>
+    <tr><td>סיווג מגייסים, התאמת שמות חברות, רלוונטיות של חדשות</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+    <tr><td>העשרת חברות (אתר / לינקדאין / פרטי משרד מתוך תוצאות חיפוש)</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+    <tr><td>פרטי משרה (שנות ניסיון, כישורים, יתרונות, שכר) בזמן חיפוש משרות</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+    <tr><td>הרחבת מילת מפתח למונחי חיפוש קשורים בלינקדאין</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+    <tr><td>תרגום מילות מפתח בין אנגלית לעברית</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+  </tbody>
+</table>
+<p><strong>על Gemma 4 31B:</strong> מודל עם משקלים פתוחים של Google, עם כ-31 מיליארד פרמטרים. הוא רץ בענן של Ollama, כך ש<strong>המחשב שלכם לא צריך חומרה נוספת</strong>, רק את מפתח ה-API.</p>
+<p><strong>הערה על מהירות:</strong> התוכנית החינמית של Ollama מטפלת בבקשה אחת בכל פעם, ולכן חישוב הציונים בחיפוש גדול יכול לקחת קצת יותר זמן (פי 1.7 בערך) מאשר עם Claude בלבד. תוכניות בתשלום של Ollama מאפשרות 3 (Pro) או 10 (Max/Team) בקשות במקביל.</p>
+<div class="callout callout-warn">
+  <span class="callout-icon">⚠️</span>
+  <div class="callout-body">
+    <strong>מופיעה ההודעה "Claude is out of API credits"?</strong>
+    ההודעה הזו אומרת ש<em>שני</em> שירותי ה-AI נגמר להם הקרדיט, לא רק ל-Claude. כל משימת AI נשלחת קודם ל-Ollama. כשהשימוש הכלול בתוכנית של Ollama נגמר, הוא מסרב לבקשה, המשימה עוברת ל-Claude, וגם Claude מסרב. הוספת קרדיט לאחד מהשירותים פותרת את זה:
+    <ul>
+      <li><strong>Ollama</strong> (בדרך כלל זול יותר): הוסיפו קרדיט שימוש או הירשמו לתוכנית ב-<a href="https://ollama.com/plans" target="_blank" rel="noopener">ollama.com/plans</a>.</li>
+      <li><strong>Claude:</strong> הוסיפו קרדיט ב-<a href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener">console.anthropic.com/settings/billing</a>.</li>
+    </ul>
+    מפתחות ה-API נשמרים בקובץ <code>.env</code> שבתיקיית Job Sniffer (בהתקנה רגילה: <code>C:\JobSniffer\.env</code>). הוספת קרדיט לא משנה את המפתח, כך שאין צורך לערוך את הקובץ.
+  </div>
+</div>
+<p><strong>הרצת המודל על המחשב שלכם (מתקדם, לא חובה):</strong> אלה הערכות גסות ולא דרישות רשמיות. צריך כ-20 GB של זיכרון כרטיס מסך לגרסה הדחוסה הרגילה (Q4), למשל RTX 3090/4090 עם 24 GB, או מק עם שבב Apple ו-32 GB ומעלה. גרסאות באיכות גבוהה יותר צריכות כ-48 GB (Q8) או 80 GB (דיוק מלא). אפשר להריץ אותו על מחשב בלי כרטיס מסך עם 32 GB RAM ומעלה, אבל לאט מדי בשביל שימוש אמיתי.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TIPS
+══════════════════════════════════════════════ -->
+<div class="section" id="tips">
+  <div class="section-header">
+    <div class="section-icon icon-green">✨</div>
+    <h2 class="section-title">טיפים<small>להפיק את המרב מ-Job Sniffer</small></h2>
+  </div>
+<ul>
+  <li><strong>כמה מילות מפתח:</strong> הקלידו <code>Project Manager, PMO, Project Coordinator</code> בתיבת מילות המפתח כדי לחפש את שלושתן בבת אחת. כל אחת רצה במקביל, והתוצאות מאוחדות בטבלה אחת.</li>
+  <li><strong>אין כפילויות, אף פעם:</strong> משרה שנמצאת שוב (לפי הקישור המקורי), בין אם באותו חיפוש, בחיפוש מאוחר יותר או ב"טעינת תוצאות נוספות", מעדכנת את השורה הקיימת ולא מוסיפה כפילות. חיפוש חדש אף פעם לא מוחק כלום, כך שהסטטוס שלכם וכל התוצאות הקודמות נשארים.</li>
+  <li><strong>יותר מדי תוצאות לא רלוונטיות?</strong> הפעילו <strong>לא להציג תוצאות עם 0% התאמה</strong> (3.3.1), או השתמשו ב<strong>סינון תוצאות</strong> (3.3.2) כדי לצמצם לפי מילת מפתח, תאריך, מרחק, % התאמה, ניסיון, סוג, סטטוס או מקור. שום דבר לא הולך לאיבוד, כי הפעולות האלה רק מסתירות שורות ולא מוחקות אותן.</li>
+  <li><strong>לא בטוחים מה לחפש?</strong> נסו <strong>הצעת מילות מפתח</strong> (3.1.2) כדי לקבל קטגוריות שה-AI יוצר לפי הפרופיל שלכם.</li>
+  <li><strong>תוצאות בעברית:</strong> Job Sniffer מחפש אוטומטית גם בעברית, בנוסף לאנגלית. אין צורך להקליד בעצמכם מילות מפתח בעברית.</li>
+  <li><strong>העשרת החברות קורית מעצמה:</strong> חברות שממתינות בלשונית לינקדאין מועשרות אוטומטית ברקע, כך שאין צורך להעשיר ידנית לפני חיפוש משרות. אפשר ללחוץ על <strong>העשרה</strong> בחברה מסוימת אם רוצים שהיא תטופל מיד. חישובי המרחק משתמשים במיקום המשרד שנמצא עד לרגע החיפוש.</li>
+  <li><strong>המיקום בפרופיל חשוב:</strong> הגדירו במדויק את המיקום בלשונית הפרופיל כדי לקבל מרחקים משמעותיים בחיפוש המשרות.</li>
+  <li><strong>כמה חיפושי רקע:</strong> אין צורך לחכות שחיפוש רקע אחד יסתיים לפני שמתחילים אחר. כל אחד רץ בנפרד, כך שאפשר להפעיל כמה שילובים של מילות מפתח ולוחות אחד אחרי השני.</li>
+</ul>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<div class="footer">
+  <p>Job Sniffer &nbsp;·&nbsp; מדריך למשתמש &nbsp;·&nbsp; נבנה בעזרת AI &nbsp;·&nbsp; 2026</p>
+  <p style="margin-top:4px;">לתמיכה או משוב, פנו למנהל המערכת.</p>
+</div>
+
+</div><!-- /page-wrap -->
+</body>
+</html>

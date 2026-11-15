@@ -1,0 +1,94 @@
+Job Sniffer 2.1.2 - Installation Guide (Windows, public edition)
+=================================================================
+
+WHAT YOU NEED
+-------------
+- Windows 10 or 11, 64-bit.
+- About 500 MB of free disk space.
+- An internet connection (job boards and AI services are online).
+- Nothing else: Python and Node.js are NOT needed. Everything is inside
+  the installer.
+
+FILE
+----
+JobSniffer-2.1.2.msi
+
+INSTALL
+-------
+1. Double-click JobSniffer-2.1.2.msi.
+2. If Windows shows "Windows protected your PC", click "More info", then
+   "Run anyway". The installer isn't code-signed, so Windows warns about it.
+3. Accept the license and click Next.
+4. Keep the suggested folder, C:\JobSniffer, and click Install.
+   (The app saves its own database and logs in this folder, which is why
+   it isn't installed under Program Files.)
+5. Click Finish.
+
+The installer adds:
+- a "Job Sniffer" shortcut on the Desktop;
+- a "Job Sniffer" folder in the Start menu with the app and both user
+  guides (English and Hebrew).
+
+START THE APP
+-------------
+Double-click the "Job Sniffer" Desktop shortcut (or use the Start menu).
+A console window opens and then your browser opens Job Sniffer.
+Keep the console window open while you use the app.
+
+To close the app, click "Exit" at the top right of the Job Sniffer page.
+
+API KEYS
+--------
+The API keys are already filled in, encrypted, in C:\JobSniffer\.env, so
+the app works right away. The values starting with "enc1:" are the
+encrypted keys; leave them as they are.
+
+If you ever get your own keys, open C:\JobSniffer\.env in Notepad, replace
+the values with your plain keys (no encryption needed), save, and restart
+the app.
+
+AI USAGE LIMIT
+--------------
+This edition comes with built-in AI keys and a fair-use allowance: each
+installed copy can use about $5 of AI per calendar month (CV analysis, job
+matching, keyword suggestions and other AI features). When the allowance
+is used up, the app shows "monthly AI allowance" and AI features pause
+until the 1st of the next month. The rest of the app keeps working: job
+search still finds jobs (its match % is less accurate without AI), and
+saved jobs and connections are unaffected.
+
+USER GUIDE
+----------
+- In the app: click "About" at the top right, then "User Guide". It opens
+  in the language the app is set to (English or Hebrew).
+- Without starting the app: Start menu -> Job Sniffer -> "Job Sniffer User
+  Guide" or "Job Sniffer User Guide (Hebrew)".
+- The files are also in the install folder: C:\JobSniffer\USER_GUIDE.html
+  and C:\JobSniffer\USER_GUIDE.he.html.
+
+UPGRADE
+-------
+Windows only installs a newer version over an existing one. To reinstall
+the same version, uninstall it first (see below). Your .env file (API keys)
+is never overwritten by an upgrade.
+
+UNINSTALL
+---------
+Settings -> Apps -> Installed apps -> Job Sniffer -> Uninstall.
+The app's own data folder (C:\JobSniffer\data: profiles, connections,
+saved jobs) may be left behind; delete C:\JobSniffer by hand to remove
+everything.
+
+TROUBLESHOOTING
+---------------
+- "Claude is out of API credits": both AI services (Ollama and Claude) have
+  run out of credit. Add credit at ollama.com/plans or at
+  console.anthropic.com/settings/billing. No change to .env is needed.
+- The browser doesn't open: open http://localhost:8000 yourself.
+- "Port already in use" or the app won't start: close any other Job
+  Sniffer window that's still running, or restart the computer, then try
+  again.
+
+CONTACT
+-------
+semsh.dev@gmail.com (also available from About -> Contact Me in the app).

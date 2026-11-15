@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Job Sniffer — User Guide</title>
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1a2332;
+    background: #e8f4fd;
+  }
+
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── Layout ── */
+  .page-wrap {
+    max-width: none;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── Hero banner ── */
+  .hero {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: white;
+    padding: 48px 40px 40px;
+    border-radius: 0 0 24px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    box-shadow: 0 8px 30px rgba(37,99,235,0.3);
+  }
+  .hero img {
+    width: 88px;
+    height: 88px;
+    border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+  .hero-text h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .hero-text p {
+    font-size: 1.05rem;
+    opacity: 0.88;
+    margin-top: 8px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 3px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ── Table of contents ── */
+  .toc {
+    background: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-left: 5px solid #2563eb;
+  }
+  .toc h2 { font-size: 1rem; color: #2563eb; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 4px 0; }
+  .toc a { color: #1e3a5f; font-weight: 500; }
+  .toc a:hover { color: #2563eb; }
+
+  /* ── Section cards ── */
+  .section {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+  }
+
+  /* ── Section headings ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e8f4fd;
+  }
+  .section-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .icon-blue   { background: #dbeafe; }
+  .icon-green  { background: #d1fae5; }
+  .icon-purple { background: #ede9fe; }
+  .icon-amber  { background: #fef3c7; }
+
+  h2.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    line-height: 1.2;
+  }
+  h2.section-title small {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin: 22px 0 10px;
+  }
+  h3::before {
+    content: "▸ ";
+    color: #2563eb;
+  }
+
+  p { margin-bottom: 12px; }
+
+  /* ── Screenshot placeholder ── */
+  .screenshot {
+    background: #f0f7ff;
+    border: 2px dashed #93c5fd;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 18px 0;
+    text-align: center;
+    color: #3b82f6;
+    font-size: 0.88rem;
+  }
+  .screenshot .ss-icon { font-size: 2rem; margin-bottom: 6px; }
+  .screenshot .ss-label { font-weight: 600; }
+  .screenshot .ss-desc { color: #64748b; margin-top: 4px; font-size: 0.82rem; }
+
+  /* ── Callout boxes ── */
+  .callout {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 1.2rem; flex-shrink: 0; line-height: 1.6; }
+  .callout-body { flex: 1; }
+  .callout-body strong { display: block; margin-bottom: 3px; }
+
+  .callout-tip   { background: #f0fdf4; border-left: 4px solid #22c55e; }
+  .callout-tip   .callout-body strong { color: #15803d; }
+  .callout-info  { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .callout-info  .callout-body strong { color: #1d4ed8; }
+  .callout-warn  { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .callout-warn  .callout-body strong { color: #92400e; }
+  .callout-danger{ background: #fef2f2; border-left: 4px solid #ef4444; }
+  .callout-danger .callout-body strong { color: #b91c1c; }
+  .callout-body ul { margin: 6px 0; padding-left: 20px; }
+  .flag { width: 18px; height: 12px; vertical-align: -1px; border-radius: 2px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.25); }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  thead tr { background: #1e3a5f; color: white; }
+  thead th { padding: 10px 14px; text-align: left; font-weight: 600; }
+  thead th:first-child { border-radius: 8px 0 0 0; }
+  thead th:last-child  { border-radius: 0 8px 0 0; }
+  tbody tr:nth-child(even) { background: #f8faff; }
+  tbody tr:hover { background: #eff6ff; }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tbody td:first-child { font-weight: 600; color: #1e3a5f; white-space: nowrap; }
+
+  /* ── Steps list ── */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 14px 0; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .steps li::before {
+    content: counter(step);
+    background: #2563eb;
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* ── Code / UI label ── */
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 1px 7px;
+    font-size: 0.85em;
+    font-family: "Menlo", "Consolas", monospace;
+    color: #1e3a5f;
+  }
+
+  /* ── Badge chips ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 2px 2px;
+  }
+  .chip-blue   { background: #dbeafe; color: #1d4ed8; }
+  .chip-green  { background: #d1fae5; color: #065f46; }
+  .chip-gray   { background: #f1f5f9; color: #475569; }
+  .chip-amber  { background: #fef3c7; color: #92400e; }
+  .chip-red    { background: #fee2e2; color: #b91c1c; }
+  .chip-purple { background: #ede9fe; color: #5b21b6; }
+
+  /* ── Score formula box ── */
+  .formula-box {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .formula-box .formula-main {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #1e3a5f;
+    letter-spacing: -0.3px;
+  }
+  .formula-box .formula-sub { margin-top: 10px; font-size: 0.88rem; color: #475569; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  /* ── Two-column grid ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── Mini card ── */
+  .mini-card {
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .mini-card h4 { font-size: 0.88rem; font-weight: 700; color: #1e3a5f; margin-bottom: 6px; }
+  .mini-card p  { font-size: 0.85rem; color: #475569; margin: 0; }
+
+  /* ── Print / PDF: landscape ── */
+  @page { size: A4 landscape; margin: 10mm 5mm; }
+  @media print {
+    body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page-wrap { max-width: none; padding: 0; }
+    .hero { padding-left: 20px; padding-right: 20px; }
+    .section { padding-left: 16px; padding-right: 16px; }
+    .toc { padding-left: 16px; padding-right: 16px; }
+    .section, .toc, .callout, .formula-box, .mini-card { break-inside: avoid; }
+  }
+  .section ul { padding-left: 22px; margin: 10px 0; }
+  .section ul li { margin: 4px 0; }
+  .steps li ul { margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<div class="hero">
+  <img src="jobsniffer2.jfif" alt="Job Sniffer Logo" />
+  <div class="hero-text">
+    <h1>Job Sniffer</h1>
+    <p>AI-powered job search assistant for the Israeli job market</p>
+    <span class="hero-badge">User Guide &nbsp;·&nbsp; v2.1.2</span>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<div class="toc">
+  <h2>📋 Contents</h2>
+  <ol>
+    <li><a href="#about">What is Job Sniffer?</a></li>
+    <li><a href="#getting-started">Getting Started</a></li>
+    <li><a href="#profile">1. CV / Profile Tab</a></li>
+    <li><a href="#linkedin">2. LinkedIn Tab</a></li>
+    <li><a href="#job-search">3. Job Search Tab</a></li>
+    <li><a href="#match-score">Match Score Explained</a></li>
+    <li><a href="#ai-models">AI Models Used</a></li>
+    <li><a href="#tips">Tips &amp; Tricks</a></li>
+  </ol>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     WHAT IS JOB SNIFFER?
+══════════════════════════════════════════════ -->
+<div class="section" id="about">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🐶</div>
+    <h2 class="section-title">What is Job Sniffer?<small>Overview</small></h2>
+  </div>
+<p>Job Sniffer is an AI-powered job search assistant built for the Israeli job market. It combines CV analysis, LinkedIn network intelligence, and automated job discovery to help you find relevant positions — in both English and Hebrew.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     GETTING STARTED
+══════════════════════════════════════════════ -->
+<div class="section" id="getting-started">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🚀</div>
+    <h2 class="section-title">Getting Started<small>Profile selection &amp; navigation</small></h2>
+  </div>
+<p>When you open Job Sniffer you are prompted to <strong>select or create a profile</strong>. Every profile stores your CV data, LinkedIn connections, and job search history independently, so multiple users can share the same installation.</p>
+<ul>
+  <li>Click <strong>Switch User</strong> (top right) at any time to change profiles.</li>
+  <li>Click <strong>Delete Profile</strong> (top right) to permanently remove the <em>currently active</em> profile — see <a href="#14-delete-profile">1.4 Delete profile</a>.</li>
+  <li>Click <strong>Exit</strong> to close the application cleanly. Any background search you started (see <a href="#311-run-in-background">3.1.1</a>) keeps running and still saves its results to the <strong>Exported_Files</strong> folder when it's done.</li>
+  <li>Use the <strong>language</strong> dropdown (top right) to switch the interface between English and Hebrew — see <a href="#interface-language">Interface language</a>.</li>
+  <li>Click <strong>About</strong> (top right) for the version number, this user guide, and a way to contact the developer — see <a href="#about-menu">About menu</a>.</li>
+</ul>
+<h3 id="interface-language">Interface language</h3>
+<p>The dropdown at the top right switches the interface language. Each option has a flag next to it:</p>
+<div class="two-col">
+  <div class="mini-card"><h4><svg class="flag" viewBox="0 0 19 10" aria-hidden="true"><rect y="0.000" width="19" height="0.779" fill="#B22234"/><rect y="0.769" width="19" height="0.779" fill="#FFFFFF"/><rect y="1.538" width="19" height="0.779" fill="#B22234"/><rect y="2.308" width="19" height="0.779" fill="#FFFFFF"/><rect y="3.077" width="19" height="0.779" fill="#B22234"/><rect y="3.846" width="19" height="0.779" fill="#FFFFFF"/><rect y="4.615" width="19" height="0.779" fill="#B22234"/><rect y="5.385" width="19" height="0.779" fill="#FFFFFF"/><rect y="6.154" width="19" height="0.779" fill="#B22234"/><rect y="6.923" width="19" height="0.779" fill="#FFFFFF"/><rect y="7.692" width="19" height="0.779" fill="#B22234"/><rect y="8.462" width="19" height="0.779" fill="#FFFFFF"/><rect y="9.231" width="19" height="0.779" fill="#B22234"/><rect width="7.6" height="5.385" fill="#3C3B6E"/></svg> English</h4><p>The full interface in English.</p></div>
+  <div class="mini-card"><h4><svg class="flag" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" fill="#FFFFFF"/><rect y="1.5" width="22" height="2.4" fill="#0038B8"/><rect y="12.1" width="22" height="2.4" fill="#0038B8"/><g fill="none" stroke="#0038B8" stroke-width="0.7"><polygon points="11,4.9 13.6,9.4 8.4,9.4"/><polygon points="11,11.1 13.6,6.6 8.4,6.6"/></g></svg> Hebrew</h4><p>Tab names, field names, input boxes, buttons, and sort options are translated to Hebrew.</p></div>
+</div>
+<p>Your choice is remembered, so Job Sniffer opens in the same language next time. What stays as it is:</p>
+<ul>
+  <li><strong>Data:</strong> job titles, company names, and skills appear exactly as they were found.</li>
+  <li><strong>Long help texts:</strong> some hover explanations stay in English.</li>
+  <li><strong>Job board names:</strong> LinkedIn Jobs, Drushim, AllJobs, JobMaster, Jobnet.</li>
+</ul>
+<h3 id="about-menu">About menu</h3>
+<p>Click <strong>About</strong> at the top right to open a small menu. It appears in the language you've chosen.</p>
+<table>
+  <thead><tr><th>Item</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Version</strong></td><td>Shows the version of Job Sniffer you're running.</td></tr>
+    <tr><td><strong>Setting Credentials</strong></td><td>Not available yet (shown greyed out).</td></tr>
+    <tr><td><strong>User Guide</strong></td><td>Opens this guide in a new browser tab — in English or Hebrew, matching the interface language.</td></tr>
+    <tr><td><strong>Contact Me</strong></td><td>Opens your default email app with a new message to <a href="mailto:semsh.dev@gmail.com">semsh.dev@gmail.com</a>.</td></tr>
+  </tbody>
+</table>
+<div class="callout callout-tip">
+  <span class="callout-icon">💡</span>
+  <div class="callout-body">
+    <strong>Open the guide without starting the app</strong>
+    Start menu → <strong>Job Sniffer</strong> → <strong>Job Sniffer User Guide</strong> (or <strong>Job Sniffer User Guide (Hebrew)</strong>).
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     1. CV / PROFILE TAB
+══════════════════════════════════════════════ -->
+<div class="section" id="profile">
+  <div class="section-header">
+    <div class="section-icon icon-purple">👤</div>
+    <h2 class="section-title">1. CV / Profile Tab<small>Your personal details &amp; skills</small></h2>
+  </div>
+<h3 id="11-fill-in-your-details">1.1 Fill in your details</h3>
+<table>
+  <thead><tr><th>Field</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Photo</td><td>Optional. Displayed throughout the app.</td></tr>
+    <tr><td>First / Last Name</td><td>Shown in the header and exported files.</td></tr>
+    <tr><td>Job Title</td><td>Used as the default search keyword when you open Job Search.</td></tr>
+    <tr><td>Location</td><td>Your home address or city. Used to calculate travel distance to job offices. <strong>Must be selected from the autocomplete list</strong> — free-text is not accepted.</td></tr>
+    <tr><td>Email / Phone</td><td>Stored for your reference only; not sent anywhere.</td></tr>
+  </tbody>
+</table>
+<p>Click <strong>Save</strong> to persist changes. Changes are also saved automatically when you leave the Profile tab or close the browser tab.</p>
+<h3 id="12-upload-your-cv">1.2 Upload your CV</h3>
+<ol class="steps">
+  <li>Click the <strong>CV</strong> file picker and select a PDF or DOCX file.</li>
+  <li>Job Sniffer sends the file to an AI model that extracts:<ul><li><strong>Skills</strong> (explicit + inferred from job titles)</li><li><strong>Work experience</strong> (periods used to calculate years per skill)</li><li><strong>Education</strong></li><li><strong>Languages</strong></li></ul></li>
+  <li>A review dialog opens showing everything that was extracted. Remove any incorrect items with the <strong>×</strong> button on each badge.</li>
+  <li>Click <strong>Confirm</strong> to save the data. The uploaded file itself is kept on file (not deleted) so you can download it again later — see below.</li>
+</ol>
+<div class="callout callout-tip">
+  <span class="callout-icon">💡</span>
+  <div class="callout-body">
+    <strong>Tip</strong>
+    Re-uploading a new CV replaces the previous extraction <strong>and</strong> the previously stored file. Your profile fields (name, location, etc.) are <strong>not</strong> overwritten by the CV upload.
+  </div>
+</div>
+<h3 id="121-download-your-stored-cv">1.2.1 Download your stored CV</h3>
+<p>Once you've uploaded a CV, a <strong>Current CV: <code>&lt;filename&gt;</code></strong> line appears next to the upload box with:</p>
+<ul>
+  <li><strong>Download</strong> — saves a copy of the exact file you uploaded, choosing the file name and folder yourself.</li>
+  <li><strong>Download PDF</strong> — saves a PDF version (the original file if it was already a PDF, or a converted copy if you uploaded a DOCX). Only shown once a PDF version is available.</li>
+  <li><strong>Unload CV</strong> — permanently clears the stored file and everything extracted from it (skills, experience, education). This cannot be undone.</li>
+</ul>
+<p>Whenever a PDF version is available, it's also shown inline below these buttons so you can review it without downloading anything.</p>
+<h3 id="13-extracted-data">1.3 Extracted data</h3>
+<p>After confirming your CV, the right-hand card shows:</p>
+<ul>
+  <li><strong>Skills</strong> — each skill with its calculated years of experience and source (explicit / inferred).</li>
+  <li><strong>Experience</strong> — job titles, companies, and date ranges.</li>
+  <li><strong>Education</strong> — institutions, degrees, and graduation dates.</li>
+  <li><strong>Languages</strong> — languages and proficiency levels.</li>
+</ul>
+<h3 id="14-delete-profile">1.4 Delete profile</h3>
+<p>A <strong>Delete Profile</strong> button permanently removes a profile and everything saved against it (skills, education, CV file, LinkedIn connections, companies, and job search results). This action cannot be undone. You'll find it in three places:</p>
+<ul>
+  <li>Bottom of this tab — deletes the active profile.</li>
+  <li>Top-right corner of the app, next to <strong>Switch User</strong> — also deletes the active profile.</li>
+  <li>Inside the <strong>Switch User</strong> profile picker, next to each listed profile — deletes <em>that specific profile</em>, even if it isn't the one currently open.</li>
+</ul>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2. LINKEDIN TAB
+══════════════════════════════════════════════ -->
+<div class="section" id="linkedin">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🔗</div>
+    <h2 class="section-title">2. LinkedIn Tab<small>Recruiters &amp; company intelligence</small></h2>
+  </div>
+<h3 id="21-export-your-connections-from-linkedin">2.1 Export your connections from LinkedIn</h3>
+<ol class="steps">
+  <li>In LinkedIn, click your profile picture → <strong>Settings &amp; Privacy</strong>.</li>
+  <li>Go to <strong>Data privacy</strong> → <strong>Get a copy of your data</strong>.</li>
+  <li>Select <strong>Connections only</strong> and click <strong>Request archive</strong>.</li>
+  <li>LinkedIn emails you when the export is ready (usually a few minutes).</li>
+  <li>Unzip the downloaded file and find <strong>Connections.csv</strong>.</li>
+</ol>
+<p>Click the <strong>?</strong> button next to the Import heading at any time to see these steps again.</p>
+<h3 id="22-import">2.2 Import</h3>
+<p>Click the file picker and select <strong>Connections.csv</strong>. Job Sniffer will:</p>
+<ul>
+  <li>Import all connections.</li>
+  <li>Auto-detect recruiters (Recruiter, Talent Acquisition, HR Manager, Headhunter, etc.).</li>
+  <li>Create a company list from your connections.</li>
+</ul>
+<h3 id="23-recruiters-tab">2.3 Recruiters tab</h3>
+<p>Shows all connections identified as recruiters.</p>
+<table>
+  <thead><tr><th>Action</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Filter box</td><td>Search by name, title, or company.</td></tr>
+    <tr><td>Export to Excel</td><td>Save the filtered list as a spreadsheet — you choose the file name and folder.</td></tr>
+    <tr><td>Import</td><td>Add recruiters back from a previously exported spreadsheet (skips any already on your list).</td></tr>
+    <tr><td>Clear</td><td>Delete all imported connections.</td></tr>
+    <tr><td>× (row)</td><td>Remove a single recruiter from the list.</td></tr>
+  </tbody>
+</table>
+<h3 id="24-companies-tab">2.4 Companies tab</h3>
+<p>Lists every company your connections work at.</p>
+<table>
+  <thead><tr><th>Control</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Filter box</td><td>Narrow the list to companies whose name matches what you type.</td></tr>
+    <tr><td>Sort dropdown</td><td>Order the list by Name, Status, or Distance. Click the arrow button next to it to toggle ascending / descending.</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Action</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Enrich / Re-enrich</td><td>Fetch (or refresh) the company website, LinkedIn page, office location, coordinates, and profile distance right now. The button reads <strong>Enrich</strong> for a pending company and <strong>Re-enrich</strong> once it's already been enriched.</td></tr>
+    <tr><td>News</td><td>Fetch recent news articles about the company (last 10 years, AI-summarized).</td></tr>
+    <tr><td>Jobs</td><td>Search for open positions at that company on Drushim, AllJobs, JobMaster, Jobnet, and the company's own website/careers page.</td></tr>
+    <tr><td>Connections</td><td>Number badge next to the company name — click it to expand the list of your connections there.</td></tr>
+    <tr><td>Sync from connections</td><td>Create any company rows missing from your imported LinkedIn connections.</td></tr>
+    <tr><td>Find duplicates</td><td>Ask AI to find company names that likely refer to the same company, with a confidence score, so you can review and merge them.</td></tr>
+    <tr><td>Export to Excel</td><td>Save the company list as a spreadsheet — you choose the file name and folder.</td></tr>
+    <tr><td>Import</td><td>Add companies back from a previously exported spreadsheet (skips any already on your list).</td></tr>
+    <tr><td>Status dropdown</td><td>Track your interest in the company (New / Applied / Accepted / Rejected / Not Relevant).</td></tr>
+    <tr><td>×</td><td>Remove the company from your list.</td></tr>
+  </tbody>
+</table>
+<div class="callout callout-info">
+  <span class="callout-icon">ℹ️</span>
+  <div class="callout-body">
+    <strong>Pending companies enrich automatically</strong>
+    There's no "Enrich all" button — a background process continuously works through every company that hasn't been enriched yet, at a deliberately unhurried pace so it never overloads the external sources it queries. New rows (e.g. after <strong>Sync from connections</strong>) are picked up automatically within a few minutes; the table refreshes on its own as each one completes. Use the per-row <strong>Enrich</strong> button only if you want one specific company done immediately instead of waiting.
+  </div>
+</div>
+<div class="callout callout-warn">
+  <span class="callout-icon">⚠️</span>
+  <div class="callout-body">
+    <strong>Enrichment problems are explained</strong>
+    If enrichment fails — completely or partially (e.g. everything but an office location was found) — a warning or info icon appears next to the button with a plain-language explanation on hover of what went wrong and what to try.
+  </div>
+</div>
+<div class="callout callout-info">
+  <span class="callout-icon">ℹ️</span>
+  <div class="callout-body">
+    <strong>Companies are cached permanently</strong>
+    Re-enriching fetches fresh data only when explicitly requested.
+  </div>
+</div>
+<p>Website and LinkedIn are shown as action buttons. Hover over a button to see its tooltip, then click it to open the destination in a new tab. Company enrichment uses LinkedIn/Apify when configured, a DuckDuckGo web search (falling back to Bing when DuckDuckGo comes back empty), Wikidata for missing values, and OpenStreetMap Nominatim for geocoding. When a Google Maps API key is configured, office location prefers whichever company branch is actually nearest your profile location over a single headquarters address.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     3. JOB SEARCH TAB
+══════════════════════════════════════════════ -->
+<div class="section" id="job-search">
+  <div class="section-header">
+    <div class="section-icon icon-green">🔍</div>
+    <h2 class="section-title">3. Job Search Tab<small>Find &amp; track matching positions</small></h2>
+  </div>
+<h3 id="31-search-filters">3.1 Search filters</h3>
+<table>
+  <thead><tr><th>Filter</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Keywords</strong></td><td>Job title or skills. Comma-separate multiple terms (e.g. <code>QA, Manual Testing</code>) to search each one independently and combine the results — every keyword's search runs concurrently, not one after another. Leave blank to use your profile title.</td></tr>
+    <tr><td><strong>Posted</strong></td><td>How recently the job was posted — Last 24 hours / Last Week / Last Month. Applies to every board you're searching.</td></tr>
+    <tr><td><strong>Search in</strong></td><td>Which board(s) to search — LinkedIn Jobs, Drushim, AllJobs, JobMaster, Jobnet. This is a multi-select with a <strong>Select all</strong> option, not a single choice; results from every board you pick are combined in the same table.</td></tr>
+    <tr><td><strong>Location</strong></td><td>Where to search. Leave blank to use your profile location.</td></tr>
+    <tr><td><strong>Type</strong></td><td>Remote / Hybrid / On-site filter.</td></tr>
+  </tbody>
+</table>
+<p>Click <strong>Search</strong> to run the search. A popup asks whether to run it now (<strong>Continue</strong>) or <strong>Run in the Background</strong> (see 3.1.1). New results are added to whatever's already in your Results table — a search never deletes existing rows, and rediscovering the same posting (by its original link) just updates that row in place instead of duplicating it.</p>
+<p>Click <strong>Load Previous Search Results</strong> to reload results already stored in the database, without running a new search — useful after switching tabs or if the table ever looks out of sync with what you know is saved.</p>
+<p>While a search is running on screen, a <strong>"Don't bother me, I am still looking!!"</strong> popup appears until results come back — it only shows during an active <em>on-screen</em> search, not while you're just waiting to click Load More (see 3.4), and not while a background search is running (see 3.1.1).</p>
+<div class="callout callout-info">
+  <span class="callout-icon">ℹ️</span>
+  <div class="callout-body">
+    <strong>AI keyword expansion</strong>
+    Job Sniffer automatically generates Hebrew and synonym variants of your keyword (e.g. "QA" → "Quality Assurance", "בדיקות תוכנה") and searches all of them on LinkedIn, then deduplicates by URL. This significantly increases result counts versus a literal search.
+  </div>
+</div>
+<h3 id="311-run-in-background">3.1.1 Run in background</h3>
+<p>When you click <strong>Search</strong>, a popup offers <strong>Continue</strong> (run on screen, as above) or <strong>Run in the Background</strong> (run on the server as its own independent process instead of waiting on screen).</p>
+<ul>
+  <li>Clicking <strong>Run in the Background</strong> replaces that popup with a confirmation ("Search is running in the background — when it's done, the results are saved as an Excel file in the Exported_Files folder") — click <strong>OK</strong> to dismiss it. You're free to close the app entirely — the search keeps running and isn't tied to your browser tab or the app window being open.</li>
+  <li>A counter next to the Search button shows how many background searches are currently running.</li>
+  <li><strong>You can start more than one at once.</strong> Clicking Search while a background search is already running no longer waits for it — each one runs as its own independent process, so feel free to kick off another (even with different keywords or boards) right away.</li>
+  <li>Because there's no one to click "Load More," a background search automatically fetches several rounds of results per keyword on your behalf (stopping once results run out or a safety limit is reached), so it's typically more thorough than a single on-screen search.</li>
+  <li>When it finishes, the results are saved as a timestamped Excel file (e.g. <code>job-search-results 2026-07-26 15-19-36.xlsx</code>) in the <strong>Exported_Files</strong> folder — each run gets its own file rather than overwriting the last.</li>
+  <li>Every background run is also logged to <code>batch_search_log.csv</code> in <strong>Exported_Files</strong>, recording the date/time, keywords used, and whether it succeeded.</li>
+  <li>Found jobs are also added to your regular Results table, same as an on-screen search — the table refreshes automatically once the background search finishes.</li>
+</ul>
+<h3 id="312-suggest-keywords">3.1.2 Suggest Keywords</h3>
+<p>Click <strong>Suggest Keywords</strong> (next to the Keywords box) to get AI-generated, categorized search terms based on your saved profile — useful if you're not sure what to search for, or want to broaden beyond your usual titles.</p>
+<ol class="steps">
+  <li>A popup opens with a <strong>Max number of keywords for search</strong> dropdown (3–10, default 3), and a row of action buttons: <strong>Generate</strong>, <strong>Import</strong>, <strong>Export</strong>, and <strong>Clear</strong> — always visible, whether or not you already have a saved list.</li>
+  <li>Click <strong>Generate</strong> (relabeled <strong>Regenerate</strong> once a list already exists, so re-running it doesn't look like starting from scratch). The AI reads your headline title, skills (with years), and education, and returns categories like <em>Primary Job Titles</em>, <em>Secondary Job Titles</em>, a few domain-specific categories tailored to your actual field, and a <em>Top Keywords</em> rollup. A category with more keywords than the <strong>Max number of keywords for search</strong> setting is automatically split into several rows (labeled e.g. "(1/2)", "(2/2)") so each row maps cleanly onto the Keywords box's comma-separated format — raise the dropdown before generating if you want fewer, larger rows (up to 10 keywords each).</li>
+  <li>The category count is shown at the top of the list.</li>
+  <li>Click <strong>Use</strong> next to any row to copy its keywords straight into the Search jobs Keywords box — the button then relabels to <strong>Re-Use</strong> so you can see which ones you've already tried. Click <strong>Edit</strong> on a row to remove individual keywords you don't want (each shows an <strong>×</strong>) — click <strong>Done</strong> to close it again. Removals save immediately.</li>
+  <li><strong>Export</strong> saves the current list as a plain-text <code>.txt</code> file (merging any split rows back into one line per category) — handy for keeping or sharing outside the app. <strong>Import</strong> loads a previously exported (or hand-written, same format) <code>.txt</code> file back in, re-split according to the current <strong>Max number of keywords for search</strong> setting, replacing the current list.</li>
+  <li><strong>Clear</strong> deletes the saved list, after which <strong>Generate</strong> starts a fresh one from scratch.</li>
+  <li>Your list is saved per profile and reloads automatically the next time you open the popup, even after closing and reopening the app.</li>
+</ol>
+<h3 id="32-results-table">3.2 Results table</h3>
+<table>
+  <thead><tr><th>Column</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Position</td><td>Job title. Click the <strong>View</strong> button to read the full description.</td></tr>
+    <tr><td>Company</td><td>Company name, with links to website and LinkedIn page if enriched.</td></tr>
+    <tr><td>Posted Date</td><td>The listing's own posted date, when available (LinkedIn, JobMaster, and Jobnet provide one) — for other boards, the date Job Sniffer found it.</td></tr>
+    <tr><td>Match %</td><td>AI score: Skills Match (90%) + Experience Match (10%). Click it to see the breakdown.</td></tr>
+    <tr><td>Requirements</td><td>Click <strong>View</strong> to see full requirements, required years, skills, advantages, and salary.</td></tr>
+    <tr><td>Experience</td><td>Required years of experience for the role.</td></tr>
+    <tr><td>Distance</td><td>Distance from your profile location to the job office. Remote jobs show "Remote".</td></tr>
+    <tr><td>Type</td><td>Remote / Hybrid / On-site.</td></tr>
+    <tr><td>Source</td><td>Which job board the listing came from.</td></tr>
+    <tr><td>Apply</td><td>Button that opens the original job posting in a new tab.</td></tr>
+    <tr><td>Status</td><td>Your tracking status: New / Interested / Applied / Interviewing / Rejected / Not Relevant. Persists across searches — only removed if you delete the job or Clear all results.</td></tr>
+    <tr><td>Connections</td><td>Opens a popup listing your LinkedIn connections at that company (matched even when the company name is spelled a little differently between your connections export and the job posting) — click a name to open their LinkedIn profile.</td></tr>
+    <tr><td>C.V. Suggestions</td><td>Opens a popup where the AI suggests CV changes tailored to that specific posting — see <a href="#cv-suggestions">C.V. Suggestions</a> below.</td></tr>
+    <tr><td>Delete</td><td>Permanently removes just that one job from the results — unlike a new search, this only drops the row you clicked.</td></tr>
+  </tbody>
+</table>
+<h3 id="33-sorting-and-filtering-results">3.3 Sorting and filtering results</h3>
+<p>Use the <strong>Sort</strong> dropdown to order by: Recent (newest first), Name, Match %, Status, Distance, Experience, or Source. Status sorts by your tracking status in its natural progression (New → Interested → Applied → Interviewing → Rejected → Not Relevant), not alphabetically; Source sorts alphabetically by board name. Click the arrow button to toggle ascending / descending.</p>
+<h4>3.3.1 Don't show results with 0% match</h4>
+<p>A checkbox next to the Sort dropdown hides every row scored a flat 0% match. This is a display toggle, not a delete — unchecking it brings those rows straight back with no re-search needed.</p>
+<h4>3.3.2 Filter Results</h4>
+<p>Click <strong>Filter Results</strong> to narrow the table by more than one criterion at once, without running a new search. The popup is a menu on the left and that category's controls on the right:</p>
+<table>
+  <thead><tr><th>Category</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Keywords</td><td>Multi-select checklist of every keyword that has surfaced at least one current result.</td></tr>
+    <tr><td>Date</td><td>Same values as the Posted control (Last 24 hours / Last Week / Last Month).</td></tr>
+    <tr><td>Distance</td><td>Range slider, 0–150 km.</td></tr>
+    <tr><td>Match</td><td>Range slider, 0–100%.</td></tr>
+    <tr><td>Experience</td><td>Range slider, 0 to 10+ years (the top of the range is open-ended).</td></tr>
+    <tr><td>Type</td><td>Remote / Hybrid / On-site.</td></tr>
+    <tr><td>Status</td><td>Same values as the per-row Status dropdown.</td></tr>
+    <tr><td>Source</td><td>Which board(s) — LinkedIn, Drushim, AllJobs, JobMaster, Jobnet.</td></tr>
+  </tbody>
+</table>
+<p>A category with an active filter shows its menu label in <strong>bold</strong>. Each category has its own <strong>Clear</strong> button (top-right of its controls); <strong>Clear All</strong>, at the bottom of the menu, resets every category at once. The "Filter Results" button itself shows how many categories are currently active, e.g. <strong>Filter Results (2)</strong>. Like the 0% toggle above, this only changes what's displayed — it never deletes anything, and clearing a filter brings its hidden rows straight back.</p>
+<h3 id="34-load-more-linkedin-results">3.4 Load More LinkedIn Results</h3>
+<p>After an initial search, a <strong>Load More LinkedIn Results</strong> button appears at the bottom.</p>
+<ul>
+  <li>Each click fetches the next batch of results per keyword (and per expanded synonym) — up to 50 raw results per keyword variant, deduplicated against what's already shown, so the actual number of <em>new</em> rows added varies with how many real listings exist.</li>
+  <li>If you click within 10 seconds of the last fetch, the system waits the remainder automatically.</li>
+  <li>In the background, Job Sniffer pre-fetches the next page every 30 seconds so results are ready instantly when you click.</li>
+  <li>When all pages are exhausted, the button is disabled and reads <strong>End of Results</strong>.</li>
+</ul>
+<h3 id="35-export-to-excel">3.5 Export to Excel</h3>
+<p>Click <strong>Export</strong> (top right of the Results card) to save every result you've ever found for this profile as an <code>.xlsx</code> file — not just your most recent search — including Posted Date, match scores, status, requirements, and links. The sheet starts with a header block — <strong>Date</strong>, <strong>Keywords</strong>, <strong>Posted on</strong>, <strong>Source</strong>, and <strong>Num. of Results</strong> — labeled with your most recent search's own keywords/posted-date/board for reference, though the rows below it are the full list regardless. A save dialog lets you choose the file name and folder (in Firefox/Safari, or where that dialog isn't supported, it downloads to your default Downloads folder instead with an editable suggested name).</p>
+<h3 id="36-import">3.6 Import</h3>
+<p>Click <strong>Import</strong> and select a previously exported <code>.xlsx</code> file to add those jobs back into your results. Jobs already in your list (matched by their original link) are skipped automatically.</p>
+<h3 id="37-clear">3.7 Clear</h3>
+<p>Click <strong>Clear</strong> to permanently delete all job results from the database. This cannot be undone — unlike the 0% match toggle or Filter Results (3.3.1–3.3.2), which only hide rows from view, this genuinely removes them. Export first (3.5) if you want to keep a record.</p>
+<h3 id="cv-suggestions">3.8 C.V. Suggestions</h3>
+<p>Click the <strong>C.V. Suggestions</strong> button on any job row to get AI-generated ideas for tailoring your CV to that specific posting.</p>
+<ol class="steps">
+  <li>A popup opens. Click <strong>Show Suggestions</strong>. The AI reads the full job posting and your saved skills, languages, and headline title, then proposes up to 8 changes — adding a skill it's confident you plausibly have, rewording something to match the posting's own terminology, or removing something irrelevant for this specific application. It never invents skills or experience you haven't already stated, and it never touches your education entries (those are historical fact, not something an honest CV edit rewords).</li>
+  <li>Every suggestion has a checkbox, all checked by default — uncheck anything you don't want.</li>
+  <li>Not quite right? Type a message in the discussion box below the suggestions (e.g. <em>"don't remove my GMP skill, focus more on leadership"</em>) and click <strong>Send</strong> — the AI revises the suggestion list based on your feedback. You can go back and forth as many times as you like; it remembers the conversation.</li>
+  <li>Click <strong>Apply to DOC</strong> (<code>.docx</code>) or <strong>Apply to PDF</strong> — either generates a new CV document reflecting only the checked suggestions, choosing the file name and folder yourself. <strong>Apply to PDF</strong> requires Microsoft Word to be installed. <strong>Your saved profile itself is never changed</strong> — this only produces a new file.</li>
+</ol>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MATCH SCORE EXPLAINED
+══════════════════════════════════════════════ -->
+<div class="section" id="match-score">
+  <div class="section-header">
+    <div class="section-icon icon-amber">🏆</div>
+    <h2 class="section-title">Match Score Explained<small>How Job Sniffer ranks results</small></h2>
+  </div>
+<p>The match percentage shown on every job is calculated as:</p>
+<div class="formula-box">
+  <div class="formula-main">Match % = (Skills Match × 90%) + (Experience Match × 10%)</div>
+  <div class="formula-sub">Click any Match % badge in the results table to see the full breakdown for that specific job.</div>
+</div>
+<p><strong>Skills Match</strong> — how much of <em>this specific job's own</em> extracted required-skills list your profile skills cover (OR logic: matching any of them counts, you don't need all of them). This measures "how much of what the job asks for do you have," not "how much of your resume appears in this one posting" — so it's not penalized just because you have a broad, multi-domain skill list. If a listing is too thin for Job Sniffer to extract an explicit requirements list from, it falls back to matching your skills against the raw job title/description text instead.</p>
+<p>If there's <strong>zero</strong> skill overlap, the match is a flat <strong>0%</strong> regardless of experience — a job you have no matching skills for shouldn't score above zero just from an experience-bucket match.</p>
+<p><strong>Experience Match</strong> — your total years of experience vs. the years the posting itself asks for (e.g. "3+ years"):</p>
+<table>
+  <thead><tr><th>You vs. required years</th><th>Experience Match</th></tr></thead>
+  <tbody>
+    <tr><td>Meet it (up to one experience bucket above)</td><td>100%</td></tr>
+    <tr><td>Far above it (2+ buckets above)</td><td>80%</td></tr>
+    <tr><td>One bucket short</td><td>60%</td></tr>
+    <tr><td>Further short</td><td>30%</td></tr>
+  </tbody>
+</table>
+<p>Buckets are 0–2 / 2–5 / 5–10 / 10+ years. When the posting doesn't state required years, Job Sniffer falls back to the seniority implied by the job title (e.g. Junior, Senior, Lead), and to a neutral 80% when there's no clue at all.</p>
+<p>Distance is shown in the table and is filterable, but does <strong>not</strong> affect the match score.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     AI MODELS USED
+══════════════════════════════════════════════ -->
+<div class="section" id="ai-models">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🤖</div>
+    <h2 class="section-title">AI Models Used<small>Which AI handles what</small></h2>
+  </div>
+<p>Job Sniffer uses two AI services. <strong>Claude</strong> (by Anthropic) is always available. <strong>Ollama Cloud</strong> is optional: when an Ollama API key is configured, every AI task goes to it first to save cost. If Ollama fails or gives an unusable answer, that task automatically falls back to Claude, so results never go missing.</p>
+<table>
+  <thead><tr><th>Task</th><th>Runs on first</th><th>Falls back to</th></tr></thead>
+  <tbody>
+    <tr><td>Reading your CV, finding jobs on company careers pages, C.V. Suggestions, Suggest Keywords</td><td>Ollama — Gemma 4 31B</td><td>Claude Sonnet</td></tr>
+    <tr><td>Classifying recruiters, matching company names, news relevance</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+    <tr><td>Company enrichment (website / LinkedIn / office details from search results)</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+    <tr><td>Job details (required years, skills, advantages, salary) during Job Search</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+    <tr><td>Expanding a keyword into related LinkedIn search terms</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+    <tr><td>Translating keywords between English and Hebrew</td><td>Ollama — Gemma 4 31B</td><td>Claude Haiku</td></tr>
+  </tbody>
+</table>
+<p><strong>About Gemma 4 31B:</strong> an open-weights model from Google with about 31 billion parameters. It runs in Ollama's cloud, so <strong>your computer needs no extra hardware</strong> for it, just the API key.</p>
+<p><strong>Speed note:</strong> Ollama's free plan handles one request at a time, so scoring a large job search can take somewhat longer (about 1.7×) than it would on Claude alone. Paid Ollama plans allow 3 (Pro) or 10 (Max/Team) requests at once.</p>
+<div class="callout callout-warn">
+  <span class="callout-icon">⚠️</span>
+  <div class="callout-body">
+    <strong>Seeing "Claude is out of API credits"?</strong>
+    This message means <em>both</em> AI services are out of credit, not only Claude. Every AI task tries Ollama first; when Ollama's plan has used up its included usage it refuses the request, the task falls back to Claude, and Claude refuses too. Adding credit to either service fixes it:
+    <ul>
+      <li><strong>Ollama</strong> (usually cheaper): add usage credits or subscribe at <a href="https://ollama.com/plans" target="_blank" rel="noopener">ollama.com/plans</a>.</li>
+      <li><strong>Claude:</strong> add credits at <a href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener">console.anthropic.com/settings/billing</a>.</li>
+    </ul>
+    Your API keys are stored in the <code>.env</code> file in the Job Sniffer folder (<code>C:\JobSniffer\.env</code> for an installed copy). Adding credit doesn't change the key, so there's nothing to edit there.
+  </div>
+</div>
+<p><strong>Running the model on your own machine (advanced, optional):</strong> these are rough estimates, not official requirements. You'd need about 20 GB of GPU memory for the standard compressed (Q4) version, e.g. an RTX 3090/4090 with 24 GB or an Apple-silicon Mac with 32 GB+. Higher-quality versions need roughly 48 GB (Q8) or 80 GB (full precision). It runs on a CPU-only computer with 32 GB+ RAM, but too slowly to be practical.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TIPS & TRICKS
+══════════════════════════════════════════════ -->
+<div class="section" id="tips">
+  <div class="section-header">
+    <div class="section-icon icon-green">✨</div>
+    <h2 class="section-title">Tips &amp; Tricks<small>Get the most out of Job Sniffer</small></h2>
+  </div>
+<ul>
+  <li><strong>Multiple keywords:</strong> Enter <code>Project Manager, PMO, Project Coordinator</code> in the Keywords box to search all three simultaneously — each one runs concurrently, and the results are combined into one table.</li>
+  <li><strong>Duplicates are deduped across every search, forever:</strong> rediscovering the same posting (matched by its original link) — whether from the same search, a later one, or "Load More" — updates that row in place instead of adding a duplicate. Nothing is ever wiped by running a new search, so your Status and every previous result stay put.</li>
+  <li><strong>Too many irrelevant results?</strong> Turn on <strong>Don't show results with 0% match</strong> (3.3.1), or use <strong>Filter Results</strong> (3.3.2) to narrow by keyword, date, distance, match %, experience, type, status, or source — all without losing anything, since these only hide rows rather than delete them.</li>
+  <li><strong>Not sure what to search for?</strong> Try <strong>Suggest Keywords</strong> (3.1.2) for AI-generated categories based on your profile.</li>
+  <li><strong>Hebrew results:</strong> Job Sniffer automatically searches in Hebrew in addition to English. You don't need to type Hebrew keywords yourself.</li>
+  <li><strong>Company enrichment happens on its own:</strong> pending companies in the LinkedIn tab enrich automatically in the background — no need to enrich manually before a job search, though you can click <strong>Enrich</strong> on a specific company if you want it done immediately. Distance calculations use whatever office location has been found by search time.</li>
+  <li><strong>Profile location matters:</strong> Set your location accurately in the Profile tab to get meaningful distance figures in Job Search.</li>
+  <li><strong>Multiple background searches:</strong> you no longer need to wait for one background search to finish before starting another — each runs independently, so queue up several keyword/board combinations back to back if you like.</li>
+</ul>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<div class="footer">
+  <p>Job Sniffer &nbsp;·&nbsp; User Guide &nbsp;·&nbsp; Built with AI &nbsp;·&nbsp; 2026</p>
+  <p style="margin-top:4px;">For support or feedback, contact your system administrator.</p>
+</div>
+
+</div><!-- /page-wrap -->
+</body>
+</html>
