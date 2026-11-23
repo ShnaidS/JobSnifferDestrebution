@@ -318,7 +318,7 @@
   <div class="hero-text">
     <h1>Job Sniffer</h1>
     <p>AI-powered job search assistant for the Israeli job market</p>
-    <span class="hero-badge">User Guide &nbsp;·&nbsp; v2.1.2</span>
+    <span class="hero-badge">User Guide &nbsp;·&nbsp; v2.1.3</span>
   </div>
 </div>
 
@@ -420,7 +420,7 @@
 <h3 id="12-upload-your-cv">1.2 Upload your CV</h3>
 <ol class="steps">
   <li>Click the <strong>CV</strong> file picker and select a PDF or DOCX file.</li>
-  <li>Job Sniffer sends the file to an AI model that extracts:<ul><li><strong>Skills</strong> (explicit + inferred from job titles)</li><li><strong>Work experience</strong> (periods used to calculate years per skill)</li><li><strong>Education</strong></li><li><strong>Languages</strong></li></ul></li>
+  <li>Job Sniffer sends the file to an AI model that extracts:<ul><li><strong>Skills</strong> (explicit + inferred from job titles)</li><li><strong>Tools</strong> (software, programming languages, platforms and the like. Each tool is also summarized into the skill it represents (for example Jira → <em>Defect tracking</em>), and that skill is added if it's missing)</li><li><strong>Work experience</strong> (periods used to calculate years per skill)</li><li><strong>Education</strong>, including certifications and courses</li><li><strong>Languages</strong></li></ul></li>
   <li>A review dialog opens showing everything that was extracted. Remove any incorrect items with the <strong>×</strong> button on each badge.</li>
   <li>Click <strong>Confirm</strong> to save the data. The uploaded file itself is kept on file (not deleted) so you can download it again later — see below.</li>
 </ol>
@@ -442,7 +442,8 @@
 <h3 id="13-extracted-data">1.3 Extracted data</h3>
 <p>After confirming your CV, the right-hand card shows:</p>
 <ul>
-  <li><strong>Skills</strong> — each skill with its calculated years of experience and source (explicit / inferred).</li>
+  <li><strong>Skills</strong> — each skill with its calculated years of experience and source (explicit / inferred). A skill's years also count the jobs where you used its tools.</li>
+  <li><strong>Tools</strong> — each tool with its years of experience; point at a tool to see which skill it counts under. Job matching, Suggest Keywords and C.V. Suggestions use both skills and tools.</li>
   <li><strong>Experience</strong> — job titles, companies, and date ranges.</li>
   <li><strong>Education</strong> — institutions, degrees, and graduation dates.</li>
   <li><strong>Languages</strong> — languages and proficiency levels.</li>
