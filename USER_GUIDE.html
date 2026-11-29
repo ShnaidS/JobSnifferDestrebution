@@ -334,6 +334,7 @@
     <li><a href="#job-search">3. Job Search Tab</a></li>
     <li><a href="#match-score">Match Score Explained</a></li>
     <li><a href="#ai-models">AI Models Used</a></li>
+    <li><a href="#android">Android App</a></li>
     <li><a href="#tips">Tips &amp; Tricks</a></li>
   </ol>
 </div>
@@ -444,7 +445,7 @@
 <ul>
   <li><strong>Skills</strong> — each skill with its calculated years of experience and source (explicit / inferred). A skill's years also count the jobs where you used its tools.</li>
   <li><strong>Tools</strong> — each tool with its years of experience; point at a tool to see which skill it counts under. Job matching, Suggest Keywords and C.V. Suggestions use both skills and tools.</li>
-  <li><strong>Experience</strong> — job titles, companies, and date ranges.</li>
+  <li><strong>Experience</strong> — every job title you've held (each promotion or title change as its own entry), with company, dates and years in that role. They're saved with your profile, and each title is also translated to Hebrew (or English), so the <strong>Job title</strong> part of the match % (see Match Score Explained) works on postings in either language. Profiles saved before this existed have no job titles until you upload the CV again.</li>
   <li><strong>Education</strong> — institutions, degrees, and graduation dates.</li>
   <li><strong>Languages</strong> — languages and proficiency levels.</li>
 </ul>
@@ -560,7 +561,7 @@
     <tr><td><strong>Type</strong></td><td>Remote / Hybrid / On-site filter.</td></tr>
   </tbody>
 </table>
-<p>Click <strong>Search</strong> to run the search. A popup asks whether to run it now (<strong>Continue</strong>) or <strong>Run in the Background</strong> (see 3.1.1). New results are added to whatever's already in your Results table — a search never deletes existing rows, and rediscovering the same posting (by its original link) just updates that row in place instead of duplicating it.</p>
+<p>Click <strong>Search</strong> to run the search. A popup asks whether to run it now (<strong>Continue</strong>) or <strong>Run in the Background</strong> (see 3.1.1). New results are added to whatever's already in your Results table — a search never deletes existing rows, and a job that's already in your list (the same job title at the same company, from any board) isn't added again, and a job you deleted doesn't come back.</p>
 <p>Click <strong>Load Previous Search Results</strong> to reload results already stored in the database, without running a new search — useful after switching tabs or if the table ever looks out of sync with what you know is saved.</p>
 <p>While a search is running on screen, a <strong>"Don't bother me, I am still looking!!"</strong> popup appears until results come back — it only shows during an active <em>on-screen</em> search, not while you're just waiting to click Load More (see 3.4), and not while a background search is running (see 3.1.1).</p>
 <div class="callout callout-info">
@@ -582,7 +583,7 @@
   <li>Found jobs are also added to your regular Results table, same as an on-screen search — the table refreshes automatically once the background search finishes.</li>
 </ul>
 <h3 id="312-suggest-keywords">3.1.2 Suggest Keywords</h3>
-<p>Click <strong>Suggest Keywords</strong> (next to the Keywords box) to get AI-generated, categorized search terms based on your saved profile — useful if you're not sure what to search for, or want to broaden beyond your usual titles.</p>
+<p>Click <strong>Suggest Keywords</strong> (next to the Keywords box) to get AI-generated, categorized search terms based on your saved profile — useful if you're not sure what to search for, or want to broaden beyond your usual titles. The AI also reads every job title from your CV's Experience section, and when there are any, the list starts with a <strong>YOUR JOB TITLES</strong> category holding them as written (each search covers the Hebrew/English translation too, so they aren't listed twice).</p>
 <ol class="steps">
   <li>A popup opens with a <strong>Max number of keywords for search</strong> dropdown (3–10, default 3), and a row of action buttons: <strong>Generate</strong>, <strong>Import</strong>, <strong>Export</strong>, and <strong>Clear</strong> — always visible, whether or not you already have a saved list.</li>
   <li>Click <strong>Generate</strong> (relabeled <strong>Regenerate</strong> once a list already exists, so re-running it doesn't look like starting from scratch). The AI reads your headline title, skills (with years), and education, and returns categories like <em>Primary Job Titles</em>, <em>Secondary Job Titles</em>, a few domain-specific categories tailored to your actual field, and a <em>Top Keywords</em> rollup. A category with more keywords than the <strong>Max number of keywords for search</strong> setting is automatically split into several rows (labeled e.g. "(1/2)", "(2/2)") so each row maps cleanly onto the Keywords box's comma-separated format — raise the dropdown before generating if you want fewer, larger rows (up to 10 keywords each).</li>
@@ -643,17 +644,19 @@
 <h3 id="35-export-to-excel">3.5 Export to Excel</h3>
 <p>Click <strong>Export</strong> (top right of the Results card) to save every result you've ever found for this profile as an <code>.xlsx</code> file — not just your most recent search — including Posted Date, match scores, status, requirements, and links. The sheet starts with a header block — <strong>Date</strong>, <strong>Keywords</strong>, <strong>Posted on</strong>, <strong>Source</strong>, and <strong>Num. of Results</strong> — labeled with your most recent search's own keywords/posted-date/board for reference, though the rows below it are the full list regardless. A save dialog lets you choose the file name and folder (in Firefox/Safari, or where that dialog isn't supported, it downloads to your default Downloads folder instead with an editable suggested name).</p>
 <h3 id="36-import">3.6 Import</h3>
-<p>Click <strong>Import</strong> and select a previously exported <code>.xlsx</code> file to add those jobs back into your results. Jobs already in your list (matched by their original link) are skipped automatically.</p>
+<p>Click <strong>Import</strong> and select a previously exported <code>.xlsx</code> file to add those jobs back into your results. Jobs already in your list (matched by their original link) are skipped automatically. A progress bar above the results shows how many rows have been imported so far — each row's match % and distance are recalculated against your current profile, which takes a moment for a large file. A file exported by an earlier version doesn't hold what the new match formula needs, so its rows keep the Match % they were exported with; click Recalculate Match to update them.</p>
 <h3 id="37-clear">3.7 Clear</h3>
 <p>Click <strong>Clear</strong> to permanently delete all job results from the database. This cannot be undone — unlike the 0% match toggle or Filter Results (3.3.1–3.3.2), which only hide rows from view, this genuinely removes them. Export first (3.5) if you want to keep a record.</p>
 <h3 id="cv-suggestions">3.8 C.V. Suggestions</h3>
 <p>Click the <strong>C.V. Suggestions</strong> button on any job row to get AI-generated ideas for tailoring your CV to that specific posting.</p>
 <ol class="steps">
-  <li>A popup opens. Click <strong>Show Suggestions</strong>. The AI reads the full job posting and your saved skills, languages, and headline title, then proposes up to 8 changes — adding a skill it's confident you plausibly have, rewording something to match the posting's own terminology, or removing something irrelevant for this specific application. It never invents skills or experience you haven't already stated, and it never touches your education entries (those are historical fact, not something an honest CV edit rewords).</li>
+  <li>A popup opens. Click <strong>Show Suggestions</strong>. The AI reads the full job posting and your own uploaded CV, then proposes up to 8 changes to it — in the headline title, the summary, skills, languages, and the description lines under each job — each shown with where in your CV it goes (for example <em>Experience › 2023 – 2025 Senior QA Engineer • Securithings</em>, the job it sits under) and the CV's current text crossed out above the new wording: rewording something to match the posting's own terminology, adding a skill or a line it's confident you plausibly have, or removing something irrelevant for this specific application. It never invents skills or experience you haven't already stated, and it never changes job titles, companies, dates or your education (those are historical fact, not something an honest CV edit rewords). A suggestion whose quoted text isn't really in your CV is dropped. If no CV file is stored, it works from your saved skills, languages and headline title instead.</li>
   <li>Every suggestion has a checkbox, all checked by default — uncheck anything you don't want.</li>
   <li>Not quite right? Type a message in the discussion box below the suggestions (e.g. <em>"don't remove my GMP skill, focus more on leadership"</em>) and click <strong>Send</strong> — the AI revises the suggestion list based on your feedback. You can go back and forth as many times as you like; it remembers the conversation.</li>
-  <li>Click <strong>Apply to DOC</strong> (<code>.docx</code>) or <strong>Apply to PDF</strong> — either generates a new CV document reflecting only the checked suggestions, choosing the file name and folder yourself. <strong>Apply to PDF</strong> requires Microsoft Word to be installed. <strong>Your saved profile itself is never changed</strong> — this only produces a new file.</li>
+  <li>Click <strong>Apply to DOC</strong> (<code>.docx</code>) or <strong>Apply to PDF</strong> — either makes a copy of your own CV with only the checked changes made in it, keeping its layout, fonts and bullets, and you choose the file name and folder. A PDF CV is first converted to Word by Microsoft Word (the first time takes a few seconds), so the changes are made in Word and <strong>Apply to PDF</strong> turns that Word document into a PDF. Both a PDF CV and <strong>Apply to PDF</strong> require Microsoft Word to be installed. After the download the popup says how many changes were applied, and lists any it couldn't find in the CV. <strong>Your stored CV and saved profile are never changed</strong> — this only produces a new file.</li>
 </ol>
+<h3 id="39-recalculate-match">3.9 Recalculate Match</h3>
+<p>Click <strong>Recalculate Match</strong> (top of the Results card) to recalculate every result's match % against your profile as it is now — for example after uploading a new CV, so new skills, tools or job titles count. Only the rows in the table are updated. It's instant and uses no AI, except the first time for results found before this version: their requirements are read again once (by AI) to separate the tools from the skills, and then saved.</p>
 </div>
 
 <!-- ══════════════════════════════════════════════
@@ -666,14 +669,14 @@
   </div>
 <p>The match percentage shown on every job is calculated as:</p>
 <div class="formula-box">
-  <div class="formula-main">Match % = (Skills Match × 90%) + (Experience Match × 10%)</div>
+  <div class="formula-main">Match % = (Skills × 40%) + (Tools × 20%) + (Job title × 30%) + (Years of experience × 10%)</div>
   <div class="formula-sub">Click any Match % badge in the results table to see the full breakdown for that specific job.</div>
 </div>
-<p><strong>Skills Match</strong> — how much of <em>this specific job's own</em> extracted required-skills list your profile skills cover (OR logic: matching any of them counts, you don't need all of them). This measures "how much of what the job asks for do you have," not "how much of your resume appears in this one posting" — so it's not penalized just because you have a broad, multi-domain skill list. If a listing is too thin for Job Sniffer to extract an explicit requirements list from, it falls back to matching your skills against the raw job title/description text instead.</p>
-<p>If there's <strong>zero</strong> skill overlap, the match is a flat <strong>0%</strong> regardless of experience — a job you have no matching skills for shouldn't score above zero just from an experience-bucket match.</p>
-<p><strong>Experience Match</strong> — your total years of experience vs. the years the posting itself asks for (e.g. "3+ years"):</p>
+<p><strong>Skills</strong> — how much of <em>this specific job's own</em> required skills (abilities, methods, knowledge) your profile covers, and <strong>Tools</strong> — how much of its required named tools (software, programming languages, platforms, equipment). Both are read from the posting by AI, translated to English so Hebrew postings match too; a skill or tool counts when it matches any skill or tool in your profile. This measures "how much of what the job asks for do you have," so a broad, multi-domain profile isn't penalized. If a listing is too thin to extract a requirements list from, your skills are matched against the raw title/description text instead.</p>
+<p><strong>Job title</strong> — how many words of your closest previous job title (from your CV's Experience section) appear in the posting's title, in English or Hebrew. Seniority and filler words (Senior, Junior, "דרוש/ה"...) are ignored, so <em>QA Team Leader</em> fully matches <em>Senior QA Team Leader</em>, and matches <em>QA Engineer</em> by one word in three (33%).</p>
+<p><strong>Years of experience</strong> — your total years (all your roles' dates combined) vs. the years the posting asks for (e.g. "3+ years"):</p>
 <table>
-  <thead><tr><th>You vs. required years</th><th>Experience Match</th></tr></thead>
+  <thead><tr><th>You vs. required years</th><th>Years of experience</th></tr></thead>
   <tbody>
     <tr><td>Meet it (up to one experience bucket above)</td><td>100%</td></tr>
     <tr><td>Far above it (2+ buckets above)</td><td>80%</td></tr>
@@ -682,7 +685,9 @@
   </tbody>
 </table>
 <p>Buckets are 0–2 / 2–5 / 5–10 / 10+ years. When the posting doesn't state required years, Job Sniffer falls back to the seniority implied by the job title (e.g. Junior, Senior, Lead), and to a neutral 80% when there's no clue at all.</p>
-<p>Distance is shown in the table and is filterable, but does <strong>not</strong> affect the match score.</p>
+<p><strong>When a part can't be measured</strong>, its weight goes to Skills: a posting that lists no tools gives their 20% to Skills, and a profile with no saved job titles gives their 30% to Skills. A posting that lists only tools uses them as its skills.</p>
+<p><strong>A job gets a score only when a skill or the job title matches.</strong> Matching tools or years alone gives <strong>0%</strong>.</p>
+<p>Distance is shown in the table and is filterable, but does <strong>not</strong> affect the match score. After uploading a new CV, use <strong>Recalculate Match</strong> (3.9) to update the results you already have.</p>
 </div>
 
 <!-- ══════════════════════════════════════════════
@@ -725,6 +730,25 @@
 <!-- ══════════════════════════════════════════════
      TIPS & TRICKS
 ══════════════════════════════════════════════ -->
+<div class="section" id="android">
+  <div class="section-header">
+    <div class="section-icon icon-blue">📱</div>
+    <h2 class="section-title">Android App<small>Job Sniffer on your phone</small></h2>
+  </div>
+<p>Job Sniffer also comes as a native Android app with its own screens (no browser needed). <strong>About → User Guide</strong> in the app opens this guide.</p>
+<ul>
+  <li><strong>Install:</strong> copy <code>JobSniffer-&lt;version&gt;.apk</code> to an Android 8.0+ phone and tap it; the install guide <code>INSTALL-Android.txt</code> has the steps. No other apps or settings are needed.</li>
+  <li><strong>Same three tabs:</strong> Profile, LinkedIn and Job Search work like the desktop app, with the same match score and all five boards. Skills and tools are shown in separate sections, and <strong>Delete Profile</strong> sits at the bottom of the Profile tab.</li>
+  <li><strong>Save Profile / Load Profile:</strong> on the Profile tab, <strong>Save Profile</strong> saves everything on the Profile and LinkedIn tabs — your details, skills, tools, experience, education, languages, LinkedIn connections, and the companies' details and news — to one file in <code>Documents/job_sniffer/profiles/</code>, named by date and time. <strong>Load Profile</strong> loads such a file back, on the same phone or another one, replacing the current profile after you confirm. Job search results stay, and their match % is recalculated for the loaded profile.</li>
+  <li><strong>Exit:</strong> the exit button at the top right closes the app. Everything is saved as you go, so nothing is lost.</li>
+  <li><strong>Posted:</strong> the job search looks back <strong>Last 24 hours</strong>, <strong>Last Week</strong> or <strong>Last Month</strong> (the default).</li>
+  <li><strong>Suggest Keywords:</strong> tap <strong>Edit</strong> on a category to remove the keywords you don't want, then <strong>Done</strong>; the change is saved right away.</li>
+  <li><strong>Recalculate Match:</strong> the button under Export / Import rescores every result against your current profile, as on the desktop (3.9).</li>
+  <li><strong>Export / Import:</strong> <strong>Export</strong> saves the results as an Excel file to <code>Documents/job_sniffer/search_results/</code>, named by date and time (for example <code>24_11_2026_14_50.xlsx</code>). It's the same layout as the desktop's Export to Excel (3.5), so the file opens in either app, and <strong>Import</strong> loads one back in. On Android 8–9 the app asks once for storage permission.</li>
+  <li><strong>Not on Android:</strong> multiple profiles, background searches, Excel export of keyword lists and companies, and writing a new CV document from C.V. Suggestions. The phone keeps its own data; it isn't shared with the desktop app except through exported files.</li>
+</ul>
+</div>
+
 <div class="section" id="tips">
   <div class="section-header">
     <div class="section-icon icon-green">✨</div>
@@ -732,7 +756,7 @@
   </div>
 <ul>
   <li><strong>Multiple keywords:</strong> Enter <code>Project Manager, PMO, Project Coordinator</code> in the Keywords box to search all three simultaneously — each one runs concurrently, and the results are combined into one table.</li>
-  <li><strong>Duplicates are deduped across every search, forever:</strong> rediscovering the same posting (matched by its original link) — whether from the same search, a later one, or "Load More" — updates that row in place instead of adding a duplicate. Nothing is ever wiped by running a new search, so your Status and every previous result stay put.</li>
+  <li><strong>Duplicates are deduped across every search, forever:</strong> a job is never added twice: when a search finds a job that's already in your list — the same job title at the same company, whichever board or link it came from, whether in the same search, a later one, or "Load More" — it's skipped, and the existing row keeps its details and only gains the new keyword. A job you deleted stays out the same way. Nothing is ever wiped by running a new search, so your Status and every previous result stay put.</li>
   <li><strong>Too many irrelevant results?</strong> Turn on <strong>Don't show results with 0% match</strong> (3.3.1), or use <strong>Filter Results</strong> (3.3.2) to narrow by keyword, date, distance, match %, experience, type, status, or source — all without losing anything, since these only hide rows rather than delete them.</li>
   <li><strong>Not sure what to search for?</strong> Try <strong>Suggest Keywords</strong> (3.1.2) for AI-generated categories based on your profile.</li>
   <li><strong>Hebrew results:</strong> Job Sniffer automatically searches in Hebrew in addition to English. You don't need to type Hebrew keywords yourself.</li>
