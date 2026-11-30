@@ -1,0 +1,103 @@
+Job Sniffer 2.1.4 - Installation Guide (Android, public edition)
+=================================================================
+
+WHAT YOU NEED
+-------------
+- An Android phone or tablet running Android 8.0 or newer.
+- An internet connection.
+- Nothing else: no extra apps, accounts, or settings. The AI keys are
+  already inside the app.
+
+FILE
+----
+JobSniffer-2.1.4.apk
+
+INSTALL
+-------
+1. Copy JobSniffer-2.1.4.apk to the phone (USB cable, Google Drive, email
+   to yourself, ...) and tap it in the Files / Downloads app.
+2. Android asks for permission to install apps from that source (for
+   example "Files" or "Chrome"). Tap Settings, turn on "Allow from this
+   source", then go back. This is normal for any app not from Google Play.
+3. Tap Install. If Google Play Protect warns that it doesn't recognise the
+   app, tap "More details" -> "Install anyway".
+4. Tap Open. Job Sniffer also appears in your app list.
+
+WHAT'S IN THE ANDROID APP
+-------------------------
+The Android app has its own screens (it doesn't open a browser) with three
+tabs:
+- Profile: your details, location (chosen from suggestions), and CV upload
+  (PDF or DOCX) - the AI extracts your skills, tools (named software and
+  platforms, shown in their own section), every job title you've held
+  (Experience), education and languages, and you confirm before anything
+  is saved. "Delete Profile"
+  at the bottom erases everything saved for the profile. "Save Profile"
+  saves everything on the Profile and LinkedIn tabs to a file in
+  Documents/job_sniffer/profiles, and "Load Profile" loads such a file
+  back (on this phone or another one).
+- LinkedIn: import your LinkedIn Connections.csv (tap "?" for export
+  steps), see the recruiters among your connections, and your connections
+  grouped by company. Open a company to see its website, LinkedIn page,
+  nearest office and distance (looked up automatically in the background
+  while the app is open), and its news with AI summaries.
+- Job Search: search LinkedIn Jobs, Drushim, AllJobs, JobMaster and Jobnet
+  at once, with the same match % as the desktop app (Skills 40% + Tools
+  20% + Job title 30% + Years of experience 10%; tap a match % for the
+  breakdown), job status tracking, and your connections at each company.
+  "Recalculate Match" updates every result's match % after you change your
+  CV. Choose how far back to search: Last 24 hours, Last Week or
+  Last Month. "Suggest Keywords" proposes search keywords from your
+  profile (tap Edit on a category to remove keywords you don't want), and
+  each job's details have "C.V. Suggestions" for tailoring your profile to
+  that job.
+  "Export" saves the results as an Excel file to
+  Documents/job_sniffer/search_results/, named by date and time (for
+  example 24_11_2026_14_50.xlsx); the same file opens in the desktop app.
+  "Import" loads such a file (from the phone or the desktop app) back in.
+  On Android 8-9 the app asks once for storage permission the first time
+  you export.
+
+Differences from the desktop app:
+- No multiple profiles or background searches, and no Excel export of
+  keyword lists or companies.
+- C.V. Suggestions shows the suggested changes but doesn't create a new CV
+  document.
+- Data is kept only on the phone; it isn't shared with the desktop app.
+
+The top bar has the language menu (English / Hebrew) and the About menu
+(version, user guide, Contact Me).
+
+AI USAGE LIMIT
+--------------
+This edition comes with built-in AI keys and a fair-use allowance: each
+installed copy can use about $5 of AI per calendar month (CV analysis, job
+matching, keyword suggestions and other AI features). When the allowance
+is used up, the app shows "monthly AI allowance" and AI features pause
+until the 1st of the next month. The rest of the app keeps working: job
+search still finds jobs (its match % is less accurate without AI), and
+saved jobs and connections are unaffected.
+
+UPDATE
+------
+Install a newer APK the same way; your saved data is kept.
+
+UNINSTALL
+---------
+Long-press Job Sniffer in your app list -> Uninstall (or Settings -> Apps ->
+Job Sniffer -> Uninstall). This also deletes everything the app saved,
+except exported files in Documents/job_sniffer, which stay on the phone.
+
+TROUBLESHOOTING
+---------------
+- "Claude is out of API credits": both AI services (Ollama and Claude) have
+  run out of credit. Add credit at ollama.com/plans or at
+  console.anthropic.com/settings/billing; the app picks it up immediately.
+- "App not installed": an older copy signed differently may be installed;
+  uninstall it first, then install again.
+- A board shows "Failed": that site didn't answer; the other boards'
+  results are still shown. Try again later.
+
+CONTACT
+-------
+semsh.dev@gmail.com (also available from About -> Contact Me in the app).
